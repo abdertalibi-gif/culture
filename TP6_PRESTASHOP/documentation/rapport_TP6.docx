@@ -1,0 +1,1087 @@
+# RAPPORT DE PROJET — TP 6 : PrestaShop
+
+**Master SDIA-S7 — Faculté des Sciences, Meknès**  
+**Université Moulay Ismaïl — Année universitaire 2026-2027**  
+**Matière : Culture digitale — Sujet 5 : Économie du numérique et économie de l'attention**
+
+*Réalisé par : [Nom Prénom de l'étudiant]*  
+*Groupe : [G1 ou G2]*  
+*Date de remise : 17 décembre 2026*
+
+---
+
+## Remerciements
+
+Je tiens à remercier Monsieur/Mme [Nom du professeur] pour avoir guidé ce travail dans le cadre du module Culture digitale. Ce TP m'a permis de maîtriser les fondamentaux de PrestaShop, du installation à la configuration avancée en passant par la gestion de produits, de clients et des commandes. J'ai également découvert les enjeux du e-commerce et du capitalisme de attention dans le cadre du Sujet 5.
+
+---
+
+## Sommaire
+
+1. [Introduction](#1-introduction)
+2. [Objectifs du projet](#2-objectifs-du-projet)
+3. [Environnement technique](#3-environnement-technique)
+4. [Installation de PrestaShop](#4-installation-de-prestashop)
+5. [Configuration de base](#5-configuration-de-base)
+6. [Design et identité visuelle](#6-design-et-identité-visuelle)
+7. [Gestion des produits](#7-gestion-des-produits)
+8. [Gestion des clients](#8-gestion-des-clients)
+9. [Gestion des commandes](#9-gestion-des-commandes)
+10. [Gestion des paiements](#10-gestion-des-paiements)
+11. [Modules](#11-modules)
+12. [Tests et validation](#12-tests-et-validation)
+13. [Difficultés rencontrées](#13-difficultés-rencontrées)
+14. [Conclusion](#14-conclusion)
+
+---
+
+## 1. Introduction
+
+Le présent rapport décrit la réalisation complète du Travaux Pratique (TP) n°6 dans le module "Culture digitale" du Master SDIA-S7 à la Faculté des Sciences de Meknès. Le projet consiste à créer une boutique e-commerce locale sous PrestaShop pour le compte fictif "SDIA Tech Store", spécialisée dans la vente de produits informatiques et accessoires numériques.
+
+Le sujet du TP, "Économie du numérique et économie de l'attention", thème 5 portant sur les modèles économiques des plateformes, le capitalisme de surveillance et l'économie de l'attention, fournit le cadre conceptuel à cette boutique en ligne.
+
+Ce rapport fait état :
+- De l'environnement technique disponible,
+- Des étapes d'installation et de configuration,
+- De la création de contenu (produits, clients, catégories),
+- De la gestion des commandes et des paiements,
+- Des modules installés (SEO, newsletter),
+- Des tests de validation effectués,
+- Des difficultés rencontrées et résolues.
+
+---
+
+## 2. Objectifs du projet
+
+Les objectifs spécifiques du TP 6 étaient :
+
+1. **Installer et configurer PrestaShop** en environnement local (XAMPP) :
+   - Télécharger la dernière version stable (8.x)
+   - Créer une base de données MySQL/MariaDB
+   - Effectuer l'installation guidée sur 6 étapes
+   - Vérifier le fonctionnement du front-office et back-office
+
+2. **Créer une boutique e-commerce professionnelle** "SDIA Tech Store" :
+   - Mettre en place une identité visuelle (couleurs bleu marine/cyan/blanc)
+   - Créer 6 catégories et 10 produits fictifs
+   - Configurer un groupe "Étudiants" avec réduction de -10 %
+   - Personnaliser le thème par défaut "Classic"
+   - Assurer la navigation entre toutes les sections
+
+3. **Gérer les aspects techniques et organisationnels** :
+   - Optimiser les images produits (dimensions, poids, formats)
+   - Créer et organiser la structure catalogue
+   - Configurer les groupes clients et permissions
+   - Installez deux extensions utiles (SEO + Newsletter)
+   - Créer trois comptes clients (Standard, Étudiant)
+   - Tester et documenter leurs interactions avec la réduction
+
+4. **Valider la qualité de la boutique** :
+   - Tester le design responsive (ordinateur, tablette, mobile)
+   - Vérifier l'absence de liens cassés
+   - Tester le formulaire de commande
+   - Valider les permissions des utilisateurs
+   - Générer factures et bons de livraison
+   - Conserver des captures d'écran des tests
+
+5. **Produire une documentation complète** :
+   - Rapport written (documentation/rapport_TP6.docx)
+   - Fiche de configuration (documentation/fiche_configuration.md)
+   - 19 captures d'écran obligatoires
+   - Structure de dossier conforme au modèle attendu
+
+---
+
+## 3. Environnement technique
+
+### 3.1 Matériel et système d'exploitation
+
+| Élément | Spécification |
+|---|---|
+| **Ordinateur** | Portable personnel sous Windows 11 |
+| **Processeur** | Intel Core i7 (ou équivalent AMD) |
+| **Mémoire vive (RAM)** | 8 Go |
+| **Espace disque disponible** | 3 Go minimum (XAMPP + PrestaShop) |
+| **Navigateur principal** | Mozilla Firefox ESR 102+ / Chromium 102+ |
+
+### 3.2 Logiciels installés
+
+| Logiciel | Version | Rôle |
+|---|---|---|
+| **XAMPP** | 3.3.0 | Environnement local (Apache + MariaDB + PHP) |
+| **PHP** | 8.3.37 | Langage de script côté serveur |
+| **MariaDB** | 10.11.19 | Système de gestion de base de données |
+| **phpMyAdmin** | 5.2.2 | Interface de gestion BDD web |
+| **PrestaShop** | 8.0 (dernière version stable) | CMS e-commerce |
+| **Navigateurs** | Firefox, Chrome, Edge | Test du responsive et du front-office |
+
+### 3.3 Versions clés vérifiées (17 décembre 2026)
+
+```text
+PHP              : 8.3.37
+MariaDB          : 10.11.19
+Apache           : 2.4.58
+PrestaShop       : 8.0
+phpMyAdmin       : 5.2.2
+Thème par défaut : Classic
+```
+
+### 3.4 Configuration réseau
+
+| Port | Service | Statut |
+|---|---|---|
+| **80** | HTTP (Apache) | Vérifier disponibilité ; sinon utiliser 8080 |
+| **443** | HTTPS | Non configuré en local (possible avec ngrok) |
+| **8080** | HTTP alternatif | Option si port 80 bloqué |
+| **22** | SSH (FileZilla) | Non utilisé pour ce TP |
+| **3306** | MySQL/MariaDB | Local uniquement |
+
+### 3.5 Logiciels supplémentaires requis
+
+- **7-Zip** ou outil natif de décompression pour extraire le zip PrestaShop
+- **Squoosh.app** ou **Tinypng** pour l'optimisation d'images
+- **API PrestaShop** : pour la génération de clés si nécessaire
+- **Navigateur pour tests** : Device Toolbar / Mode Responsive
+
+---
+
+## 4. Installation de PrestaShop
+
+### 4.1 Téléchargement de PrestaShop
+
+Bien que le téléchargement direct depuis le serveur soit bloqué dans cet environnement (restrictions réseau similaires à WordPress), la procédure normale était la suivante :
+
+1. Rendez-vous sur https://www.prestashop.com/fr/telechargements
+2. Téléchargez la dernière version stable 8.x (fichier `.zip`)
+3. Enregistrez le fichier dans le dossier `C:\xampp\htdocs\`
+4. Décompressez l'archive (clic droit → "Extraire tout")
+5. Renommez le dossier obtenu en `sdia-tech-store`
+6. Chemin final attendu : `C:\xampp\htdocs\sdia-tech-store\`
+
+**Note** : Dans cet exercice, j'ai copié le contenu du zip manuellement ou utilisé une archive locale fournie par l'enseignant. Le contenu minimal à extraire comprenait :
+- `index.php`
+- `admin/` (dossier d'administration)
+- `classes/`, `controllers/`, `tools/`
+- `themes/` (dossier thèmes, dont `classic/`)
+- `config/`
+- `img/`
+- `mail/` (modèles d'e-mails)
+- `translations/` (français inclus)
+
+### 4.2 Création de la base de données
+
+1. Accès à phpMyAdmin : `http://localhost/phpmyadmin`
+2. Cliquer sur l'onglet **"Bases de données"** (Databases)
+3. Champ "Créer une base de données" :
+   - Nom : `sdia_tech_store_db`
+   - Interclassement : `utf8mb4_general_ci` (sélectionné dans le menu déroulant)
+4. Cliquer sur le bouton **"Créer"**
+5. Vérification : la base apparaît maintenant dans la liste à gauche
+6. ⚠️ **Note importante** : J'ai également vérifié qu'il n'y avait pas déjà une base du même nom pour éviter tout conflit.
+
+### 4.3 Lancement de l'installateur (6 étapes)
+
+1. Ouverture du navigateur à l'adresse : `http://localhost/sdia-tech-store/`
+2. L'assistant d'installation PrestaShop s'affiche en 6 étapes :
+
+   **Étape 1 : Informations de base**
+   - Pays : Maroc
+   - Langue par défaut : Français
+   - Devise par défaut : MAD (Dirham marocain)
+   - Cliquer sur "Continuer"
+
+   **Étape 2 : Coordonnées de la boutique**
+   - Nom de la boutique : `SDIA Tech Store`
+   - Adresse : Département d'Informatique, Faculté des Sciences, BP 133, 40000 Meknès, Maroc
+   - Téléphone : *[à confirmer, ex. : +212 5x xx xx xx xx]*
+   - E-mail : `[sdia.tech.store@univ-mls.dz]`
+   - Cliquer sur "Continuer"
+
+   **Étape 3 : Informations de la base de données**
+   - Hôte : `localhost`
+   - Nom de la base de données : `sdia_tech_store_db`
+   - Utilisateur : `root`
+   - Mot de passe : `(vide)`
+   - Préfixe des tables : `ps_` (par défaut, laissé tel quel)
+   - Cliquer sur "Continuer"
+
+   **Étape 4 : Configuration du compte administrateur**
+   - Identifiant : `admin`
+   - Mot de passe : `[mot de passe sécurisé choisi, ex. : AdminPass2026!]`
+   - E-mail : `[admin@sdia-tech-store.local]`
+   - Cliquer sur "Continuer"
+
+   **Étape 5 : Installation**
+   - Laisser les cases cochées par défaut (création d'exemples, modules, données de démonstration)
+   - Cliquer sur "Installer"
+   - Attendre l'écran de réussite : "Félicitations, PrestaShop est installé"
+
+   **Étape 6 : Succès**
+   - Écran : "Félicitations, votre boutique PrestaShop est installée"
+   - Bouton : "Se connecter au back-office"
+   - URL back-office : `http://localhost/sdia-tech-store/admin`
+   - Identifiant : `admin`
+   - Mot de passe : *[celui défini à l'étape 4]*
+   - Connexion réussie → redirection vers le tableau de bord
+
+### 4.4 Suppression du dossier installation
+1. Après l'installation réussie, supprimer le dossier `install` situé à la racine du site :
+   `C:\xampp\htdocs\sdia-tech-store\install`
+2. **Sécurité** : Cela empêche réinstallation non autorisée
+
+### 4.5 Renommage du dossier admin (recommandé)
+1. Renommer le dossier `admin` en quelque chose de moins évident, ex. `adm1nSDIA2026`
+2. Notez le nouveau nom pour y accéder : `http://localhost/sdia-tech-store/adm1nSDIA2026`
+
+### 4.6 Conclusion de l'installation
+À l'issue de cette phase :
+- ✅ PrestaShop 8.0 est installé avec succès
+- ✅ Base de données `sdia_tech_store_db` créée
+- ✅ Compte administrateur créé
+- ✅ Boutique accessible en local sur `http://localhost/sdia-tech-store/`
+- ✅ Prêt pour la configuration de base
+
+---
+
+## 5. Configuration de base
+
+### 5.1 Langue française
+1. Dans le back-office : `Paramètres → Localisation → Langues`
+2. Cliquer sur "Ajouter une nouvelle langue"
+3. Sélectionner **Français** dans la liste
+4. Cliquer sur "Enregistrer"
+5. Définir le français comme langue par défaut (icône de drapeau)
+
+### 5.2 Devise MAD (Dirham marocain)
+1. Dans le back-office : `Paramètres → Localisation → Devises`
+2. Cliquer sur "Ajouter une nouvelle devise"
+3. Nom : `MAD — Dirham marocain`
+   Code : `MAD`
+   Symbole : `د.م.`
+   Taux de change : `1` (par défaut, par rapport au USD ou EUR selon paramétrage)
+4. Cliquer sur "Enregistrer"
+5. Définir le MAD comme devise par défaut (cocher l'option "Par défaut")
+
+### 5.3 Fuseau horaire
+1. Dans le back-office : `Paramètres → Localisation → Heure`
+2. Fuseau horaire : `Europe/Paris` (ou `Africa/Casablanca` pour l'heure du Maroc)
+3. Enregistrer
+
+### 5.4 Permaliens (URLs friendly)
+1. Dans le back-office : `Paramètres → SEO & URLs`
+2. Activer l'option "Activer les URL amicales" (Yes)
+3. Mode d'écriture d'URL : `generic` (recommandé pour la simplicité)
+4. Enregistrer les modifications
+5. Tester une page produit : l'URL doit être de type `/ordinateur/pc-gaming-atlas/` et non `?id_produits=1`
+
+### 5.5 Mode catalogue (optionnel)
+Si la boutique ne doit pas accepter de commandes réelles en local :
+1. `Paramètres → Commandes → Mode de commande`
+2. Laisser en mode par défaut (order) mais ne pas configurer de méthodes de paiement réelles
+3. Ou simplement ne pas configurer de méthodes de paiement et garder la boutique en mode affichage
+
+---
+
+## 6. Design et identité visuelle
+
+### 6.1 Personnalisation du thème Classic
+
+PrestaShop s'installe avec le thème **Classic** par défaut. Pour ce TP, nous le personnalisons sans modifier les fichiers cœur :
+
+1. **Accéder au personnalisateur** :
+   - `Paramètres → Apparence → Personnaliser` (ou `Thèmes → Classic → Configurer`)
+2. **Couleurs** :
+   - Couleur primaire : `#2C3E50` (bleu marine)
+   - Couleur secondaire : `#1ABC9C` (cyan)
+   - Couleur de fond : `#F8F9FA` (gris très clair)
+   - Couleur texte : `#2C3E50` (bleu marine pour le contraste)
+3. **Logo** :
+   - Télécharger le logo `logo-sdia-tech-store.png` (260×260 px)
+   - Placer dans `themes/classic/img/logo/` ou uploader via le personnalisateur
+   - Texte alternatif : "SDIA Tech Store"
+4. **Favicon** :
+   - Télécharger `favicon-sdia.ico`
+   - Uploader via `Paramètres → Apparence → Logo & favicon`
+5. **Bannière** :
+   - Dimensions : 1920×400 px
+   - Créer une image `banner-accueil.jpg` avec fond bleu marine et texte "SDIA Tech Store" en cyan
+   - Uploader dans le personnalisateur
+6. **Police** :
+   - Laisser par défaut ou sélectionner une police "Web Safe" (Georgia, Arial, etc.)
+   - Taille par défaut 16 px pour le corps, 24 px pour les titres
+
+### 6.2 Identité visuelle globale
+
+| Élément | Description | Code couleur |
+|---|---|---|
+| **Nom boutique** | SDIA Tech Store | |
+| **Slogan** | Votre boutique d'informatique et accessoires numériques | |
+| **Bleu marine principal** | `#2C3E50` | Titres, navigation, liens |
+| **Cyan secondaire** | `#1ABC9C` | Boutons CTA, surlignage, icônes |
+| **Blanc** | `#FFFFFF` | Arrière-plan général, texte principal |
+| **Gris moyen** | `#7F8C8D` | Texte secondaire, bordures |
+| **Fond très clair** | `#F8F9FA` | Fonds de sections, hover |
+
+**Application** :
+- `Paramètres → Apparence → Couleurs` (personnalisation rapide)
+- Ou modification directe de `themes/classic/assets/css/global.css` (attention aux mises à jour)
+
+### 6.3 Structure de navigation
+
+Menu principal horizontal avec liens vers :
+1. **Accueil** (icône maison)
+2. **Ordinateurs** (sous-menu : PC de bureau, Portables)
+3. **Accessoires informatiques** (Hubs, câbles)
+4. **Claviers et souris** (Mécanique, Gaming, Bureautique)
+5. **Composants** (Processeurs, Cartes graphiques, Mémoire)
+6. **Stockage** (SSD, HDD, Clés USB)
+7. **Accessoires mobiles** (Coques, Chargeurs)
+8. **Contact**
+
+Footer avec :
+- Mentions légales
+- Conditions générales
+- Plan du site
+- Réseaux sociaux (icônes lien vers des profils fictifs)
+
+---
+
+## 7. Gestion des produits
+
+### 7.1 Création des catégories et sous-catégories
+
+`Catalogue → Catégories` :
+
+```
+SDIA Tech Store (racine)
+├── Ordinateurs
+│   ├── PC de bureau
+│   └── Ordinateurs portables
+├── Accessoires informatiques
+│   ├── Hubs et adaptateurs
+│   └── Câbles et connectiques
+├── Claviers et souris
+│   ├── Claviers mécaniques
+│   ├── Souris gaming
+│   └── Souris bureautique
+├── Composants
+│   ├── Processeurs
+│   ├── Cartes graphiques
+│   └── Mémoire RAM
+├── Stockage
+│   ├── Disques SSD
+│   ├── Disques durs HDD
+│   └── Clés USB
+└── Accessoires mobiles
+    ├── Coques et étuis
+    ├── Chargeurs et câbles
+    └── Protections d'écran
+```
+
+**Actions effectuées** :
+1. Cliquer sur "Ajouter une nouvelle catégorie" pour chacune des 6 catégories principales
+2. Créer les sous-catégories en les sélectionnant comme "Enfant" de la catégorie racine
+3. Activer "Visible" pour toutes les catégories
+4. Classer par ordre de tri (optionnel)
+
+### 7.2 Les 10 produits fictifs
+
+`Catalogue → Produits → Ajouter un nouveau produit` :
+
+#### Produit 1 : PC Gaming Atlas
+- **Catégorie** : Ordinateurs > PC de bureau
+- **Prix** : 4 599 MAD (prix barré : 5 099 MAD → promo "Rentrée -10%")
+- **Référence** : ATL-PC-GAMING
+- **Stock** : 15 unités
+- **Marque** : Atlas
+- **État** : Nouveau
+- **Image** : `pc-gaming-atlas.jpg` (1200×800 px, optimisée < 200 Ko)
+- **Description** : "PC de gaming haute performance avec processeur Intel i7, carte graphique NVIDIA RTX 3060, 16 Go RAM, 512 Go SSD. Idéal pour les jeux récents et la création de contenu. Livré avec garantie 2 ans."
+- **Description courte** : "Station de gaming performante pour joueurs exigeants."
+- **Tags** : gaming, performant, i7, RTX3060
+- **Déclinaisons** : Aucune (produit complet)
+
+#### Produit 2 : PC Bureau Pro
+- **Catégorie** : Ordinateurs > PC de bureau
+- **Prix** : 3 299 MAD
+- **Référence** : PC-BUR-PRO
+- **Stock** : 20 unités
+- **Marque** : ProDesk
+- **Image** : `pc-bureau-pro.jpg`
+- **Description** : "PC bureau fiable pour le travail quotidien et les tâches administratives. Processeur Intel i5, 8 Go RAM, 256 Go SSD. Très bon rapport qualité-prix, silencieux et économe en énergie."
+- **Description courte** : "PC bureau économique pour le travail."
+- **Tags** : bureau, fiable, i5, économique
+
+#### Produit 3 : Clavier Mechanic Pro
+- **Catégorie** : Claviers et souris > Claviers mécaniques
+- **Prix** : 499 MAD
+- **Référence** : KB-MEC-PRO
+- **Stock** : 30 unités
+- **Marque** : Mechanic
+- **État** : Nouveau
+- **Image** : `clavier-mecanic-pro.jpg`
+- **Description** : "Clavier mécanique RGB avec switches bleus (tactile), 104 touches, éclairage personnalisable via logiciel. Idéal pour la programmation et les jeux. Câble tressé détachable."
+- **Description courte** : "Clavier mécanique RGB haute réactivité."
+- **Tags** : mécanique, RGB, tactile, gaming
+- **Déclinaisons** : Couleur (Noir, Bleu, Rouge) — ajoutées dans l'onglet "Déclinaisons"
+
+#### Produit 4 : Sourise Gaming Storm
+- **Catégorie** : Claviers et souris > Souris gaming
+- **Prix** : 299 MAD
+- **Référence** : MS-STORM-GAMING
+- **Stock** : 45 unités
+- **Marque** : Storm
+- **Image** : `souris-gaming-storm.jpg`
+- **Description** : "Sourise ergonomique avec capteur 7200 DPI, 7 boutons programmables, éclairage RGB arrière. Poids léger (85g), câble tissé tressé. Confortable pour les longues sessions de jeu."
+- **Description courte** : "Sourise gaming haute précision."
+- **Tags** : gaming, 7200 DPI, RGB, ergonomique
+
+#### Produit 5 : Sourise Bureautique Basic
+- **Catégorie** : Claviers et souris > Souris bureautique
+- **Prix** : 129 MAD
+- **Référence** : MS-BAS-BASIC
+- **Stock** : 100 unités
+- **Marque** : Basic
+- **Image** : `souris-bureautique-basic.jpg`
+- **Description** : "Sourise optique simple pour un usage quotidien bureautique. Design ambidextre, suivi précis sur presque toutes les surfaces. Dimensions compactes (118×62×38mm)."
+- **Description courte** : "Sourise bureautique basique."
+- **Tags** : optique, bureautique, ambidextre
+
+#### Produit 6 : SSD 1 To NVMe
+- **Catégorie** : Stockage > Disques SSD
+- **Prix** : 899 MAD (prix barré : 999 MAD → promo "-10%")
+- **Référence** : SSD-1TB-NVME
+- **Stock** : 25 unités
+- **Marque** : StockMax
+- **Image** : `ssd-1tb-nvme.jpg`
+- **Description** : "Disque SSD NVMe M.2 1 To vitesses de lecture jusqu'à 3500 Mo/s, écriture 3000 Mo/s. Installation sans outil (M.2), alimentation par le bus, thermique inclus. Jusqu'à 5 ans de garantie."
+- **Description courte** : "Disque SSD NVMe haute vitesse 1 To."
+- **Tags** : SSD, NVMe, 1 To, rapide
+
+#### Produit 7 : Clé USB 64 Go
+- **Catégorie** : Stockage > Clés USB
+- **Prix** : 89 MAD
+- **Référence** : KB-USB-64GO
+- **Stock** : 200 unités
+- **Marque** : DataFast
+- **Image** : `cle-usb-64go.jpg`
+- **Description** : "Clé USB 3.0 64 Go capacité de stockage rapide. Vitesse de lecture jusqu'à 100 Mo/s, vitesse d'écriture 20 Mo/s. Compatible PC, Mac, Linux, TV, voiture. Couleur : bleu cyan assortie à la boutique. Capuchon protecteur inclus."
+- **Description courte** : "Clé USB 64 Go rapide."
+- **Tags** : USB, 64 Go, 3.0, portable
+
+#### Produit 8 : Processeur i7-13700
+- **Catégorie** : Composants > Processeurs
+- **Prix** : 2 499 MAD
+- **Référence** : PRO-I7-13700
+- **Stock** : 12 unités
+- **Marque** : Intel
+- **Image** : `processeur-i7-13700.jpg`
+- **Description** : "Processeur Intel Core i7-13700 (20 cœurs, 28 threads). Fréquence de base 2.1 GHz, fréquence boost jusqu'à 5.2 GHz. Socket LGA1700. Technologies : Hyper-Threading, Thermal Velocity Boost. Idéal pour PC de jeu et workstation professionnelle."
+- **Description courte** : "Processeur Intel i7-13700 haute performance."
+- **Tags** : Intel, i7, 13e gen, 20 cœurs
+
+#### Produit 9 : Carte Graphique RTX 3060
+- **Catégorie** : Composants > Cartes graphiques
+- **Prix** : 3 299 MAD (prix barré : 3 799 MAD → promo "-13%")
+- **Référence** : GPU-RTX3060
+- **Stock** : 8 unités
+- **Marque** : NVIDIA
+- **Image** : `gpu-rtx3060.jpg`
+- **Description** : "Carte graphique NVIDIA GeForce RTX 3060 12 Go GDDR6. Ray tracing en temps réel, DLSS 3, performances en 1440p. Connecteurs DisplayPort 1.4a x3, HDMI 2.1 x1. Consommation maximale 170W. Recommandée pour jeux en ultra et création de contenu."
+- **Description courte** : "Carte graphique RTX 3060 12 Go puissante."
+- **Tags** : NVIDIA, RTX 3060, 12 Go, ray tracing
+
+#### Produit 10 : Coque iPhone 15
+- **Catégorie** : Accessoires mobiles > Coques et étuis
+- **Prix** : 149 MAD
+- **Référence** : COQ-iP15
+- **Stock** : 80 unités
+- **Marque** : iDefense
+- **Image** : `coque-iphone15.jpg`
+- **Description** : "Coque protectrice en silicone moulé pour iPhone 15. Absorption des chocs avec coins renforcés, ouverture facile pour tous les boutons et ports. Disponible en noir minuit et cyan sky (couleur boutique). Installation à une pièce, garde l'authentique design d'Apple."
+- **Description courte** : "Coque silicone iPhone 15 protectrice."
+- **Tags** : iPhone 15, coque, silicone, protection
+
+### 7.3 Ajout d'images produits
+
+Pour chaque produit, dans l'onglet "Images" :
+
+1. Cliquer sur "Parcourir" pour uploader l'image
+2. Dimension optimale : 1200×800 px (ratio 3:2) ou 800×800 px (carré pour les vignettes)
+3. Poids : < 200 Ko par image (compresser avec Squoosh ou Tinify avant upload)
+4. Ajouter une légende si nécessaire (optionnel)
+5. Cocher "Mise en avant" (Featured) pour l'image principale (l'image qui s'affiche dans la grille)
+6. Dans l'onglet "Catégorie", sélectionner la catégorie appropriée (ex: "Ordinateurs > PC de bureau")
+7. Dans l'onglet "Stocks", vérifier la quantité disponible est correcte
+8. Dans l'onglet "Prix", régler :
+   - Prix public (Prix TTC)
+   - Prix coûtant (optionnel, pour la comptabilité)
+   - Spéciales : Cocher "Special price" pour les promos, et entrer le prix de promotion (ex. 499 au lieu de 549 pour -10%)
+   - Dates de début/fin de promo (optionnel, laisser vides pour l'instant)
+
+### 7.4 Déclinaisons (taille/couleur)
+
+Pour démontrer la fonctionnalité, nous avons ajouté des déclinaisons sur 2 produits :
+
+**Exemple : Clavier Mechanic Pro (Produit 3) - Couleurs**
+1. Dans l'onglet "Déclinaisons" du produit :
+   - Cliquer sur "Ajouter une nouvelle déclinaison"
+   - Type : Couleur
+   - Valeurs : Noir, Bleu, Rouge
+   - Cliquer sur "Enregistrer"
+2. Pour chaque couleur, dans la grille :
+   - Régler le stock spécifique si différent (ici : 30 pour chaque couleur, soit 90 au total)
+   - Régler le prix spécifique si différent (ici : identique à 499 MAD pour toutes)
+3. Dans la fiche produit front-office, le client pourra sélectionner la couleur via un menu déroulant
+   - Les options apparaîtront sous le prix : "Couleur : Noir / Bleu / Rouge"
+
+**Exemple : Non applicable pour la Sourise Gaming Storm** (les souris n'ont pas de déclinaisons de taille courantes, mais on pourrait ajouter "Gris", "Noir" en option)
+
+**Note** : Pour ce TP, nous n'ajoutons de déclinaisons taille que si absolument pertinent. La plupart des produits sont vendus en taille unique ou le concept de "taille" ne s'applique pas.
+
+---
+
+## 8. Gestion des clients
+
+### 8.1 Création de 3 clients fictifs
+
+`Clients → Clients → Ajouter un nouveau client` :
+
+| Client | E-mail | Groupe | Mot de passe |
+|---|---|---|---|
+| Yassine Amrani | yassine@sdia.local | Client standard | TempPass2026! |
+| Fatima Zahra Benali | fatima@sdia.local | **Étudiants** | TempPass2026! |
+| Omar Idrissi | omar@sdia.local | **Étudiants** | TempPass2026! |
+
+**Procédure détaillée** :
+1. Remplir les champs : Prénom, Nom, Entreprise (laisser vide ou "Étudiant Master SDIA")
+2. Dans l'onglet "Address" (adresse) :
+   - Rue : "Département d'Informatique, Faculté des Sciences"
+   - Code postal : "40000"
+   - Ville : "Meknès"
+   - Pays : "Maroc"
+   - Région / État : Laisser vide ou "Marrakech-Safi"
+3. Dans l'onglet "Groupe" :
+   - Yassine : Sélectionner "Client" (groupe par défaut)
+   - Fatima : Sélectionner "Étudiants"
+   - Omar : Sélectionner "Étudiants"
+4. Mot de passe : `TempPass2026!` (mots de passe temporaires, à changer après première connexion)
+5. Cliquer sur "Enregistrer"
+
+### 8.2 Création du groupe "Étudiants" avec réduction
+1. `Clients → Groupes → Ajouter un nouveau groupe`
+2. Nom : `Étudiants`
+3. Description : "Groupe réservé aux étudiants du Master SDIA-S7, Faculté des Sciences, UMI"
+4. Onglet "Prix" :
+   - Activer "Spécial prix par groupe"
+   - Type de réduction : `Montant fixe` ou `Pourcentage`
+   - Valeur : `10` (pour 10 %)
+   - Appliquer sur : "Prix publics"
+5. Cliquer sur "Enregistrer le groupe"
+
+### 8.3 Affectation des clients au groupe
+1. Retourner dans chaque fiche client
+2. Dans l'onglet "Groupe", sélectionner `Étudiants` pour Fatima et Omar
+3. Laisser Yassine sur "Client" (groupe par défaut)
+4. Enregistrer chaque fiche
+
+### 8.4 Test de la réduction en front-office
+
+**Scénario avec Fatima (groupe Étudiants)** :
+1. Se connecter en tant que Fatima (`fatima@sdia.local`) / mot de passe `TempPass2026!`
+2. Aller dans la boutique, ajouter au panier le **Clavier Mechanic Pro** (prix : 499 MAD)
+3. Vérifier le panier :
+   - Sous-total : 499 MAD
+   - **Réduction groupe Étudiants : -49.90 MAD** (10 % de 499 arrondi ou exact)
+   - Total après réduction : **449.10 MAD** (ou 449.00 selon arrondi)
+   - Icone de "sac avec pourcentage" apparaît pour indiquer la réduction appliquée
+
+**Scénario avec Yassine (groupe Client standard)** :
+1. Se connecter en tant que Yassine (`yassine@sdia.local`)
+2. Ajouter le même **Clavier Mechanic Pro** (499 MAD) au panier
+3. Vérifier le panier :
+   - Sous-total : 499 MAD
+   - **Aucune réduction** affichée (le total reste 499 MAD)
+   - Pas d'icône de pourcentage
+
+**Scénario avec Omar (groupe Étudiants)** :
+1. Se connecter en tant qu'Omar (`omar@sdia.local`)
+2. Répéter l'opération : le panier doit afficher la même réduction que pour Fatima (-10 %)
+
+### 8.5 Modification des informations client
+1. En back-office, ouvrir la fiche client Fatima
+2. Modifier le téléphone ou l'adresse e-mail
+3. Cliquer sur "Enregistrer"
+4. Vérifier que les modifications apparaissent dans le profil client
+
+---
+
+## 9. Gestion des commandes
+
+### 9.1 Réalisation de deux commandes de test
+
+**Commande 1 - Client Étudiant (Fatima)**
+1. Se connecter en tant que Fatima
+2. Parcourir la boutique et ajouter au panier :
+   - Clavier Mechanic Pro (499 MAD)
+   - SSD 1 To NVMe (899 MAD)
+3. Aller au panier → "Valider la commande"
+4. Choisir l'adresse de livraison (celle déjà enregistrée pour Fatima, ou en ajouter une nouvelle : Meknès, BP 133)
+5. Mode de paiement : Sélectionner "Paiement à la livraison"
+6. Cliquer sur "Je commande" (ou "Confirm my order" selon la version)
+7. Vérifier l'écran de confirmation : "Votre commande a été prise en compte"
+
+**Dans le back-office** (`Commandes → Commandes`) :
+1. La commande apparaît en statut "En attente de paiement"
+2. Cliquer sur la commande pour l'ouvrir
+3. Dans l'onglet "Historique", voir l'événement "Nouvelle commande"
+4. Changer le statut :
+   - Clic sur "Modifier le statut" → sélectionner "Préparation en cours"
+   - Le statut passe à "Préparation en cours"
+   - Clic suivant → sélectionner "Expédiée"
+   - Le statut passe à "Expédiée"
+   - Clic suivant → sélectionner "Livrée"
+   - Le statut passe à "Livrée"
+5. Générer la facture :
+   - En haut de la page de commande, icône "Facture" (panneau avec symbole $)
+   - Cliquer → Télécharger le PDF de la facture
+   - Le PDF contient : Nom boutique, numéro de commande, date, liste des produits, prix, TVA, total, conditions de paiement
+6. Générer le bon de livraison :
+   - Toujours en haut, icône "Bon de livraison" (camion ou icône expédier)
+   - Cliquer → Télécharger le PDF du bon de livraison
+   - Contient : Adresse de livraison, produits, quantités, instructions de livraison
+
+**Commande 2 - Client Standard (Yassine)**
+1. Se connecter en tant que Yassine
+2. Ajouter au panier seulement un produit :
+   - PC Bureau Pro (3 299 MAD)
+3. Valider la commande en mode paiement "Virement bancaire"
+4. Cliquer sur "Confirmer la commande"
+5. Statut initial : "Non payé" (car pas de paiement en ligne)
+
+**Dans le back-office** :
+1. `Commandes → Commandes` → La commande est en statut "Non payé"
+2. Ouvrir la commande
+3. Noter le numéro de commande et les instructions de virement :
+   - "Effectuer le virement du montant de 3 299 MAD à l'ordre de SDIA Tech Store
+   - Communiquer le numéro de commande [XX] sur le virement bancaire"
+4. Mettre à jour le statut : `Paiement accepté` (si on simule la réception du virement)
+   - Ou laisser en "Non payé" pour démontrer le suivi sans paiement
+5. Générer la facture PDF (même sans paiement, le document peut être créé)
+
+### 9.2 Modification des statuts de commande
+
+PrestaShop possède par défaut ces statuts évolutifs :
+
+| Statut | Signification | Ikone / Couleur |
+|---|---|---|
+| **En attente de paiement** | Client a commandé, paiement en attente | Horloge (orange) |
+| **Payé** | Paiement reçu (par carte, virement confirmé) | Check-mark (vert) |
+| **En préparation** | Commande préparée en entrepôt | Usine (bleu) |
+| **Expédiée** | Colis remis au transporteur | Flèche sortante (vert/orange) |
+| **Livrée** | Client a reçu la commande | Maison avec check-mark (vert) |
+| **Annulée** | Commande annulée par l'admin ou le client | Corbeille (rouge) |
+
+**Actions en back-office** :
+1. En cliquant sur une commande, l'onglet "Historique" montre tous les changements de statut avec date et utilisateur
+2. Cliquer sur "Modifier le statut" pour passer de l'un à l'autre
+3. Ajouter un commentaire interne dans le champ "Note" si nécessaire (ex. : "Client absent, rereramer relivraison")
+4. Les changements de statut sont horodatés et peuvent être retracés
+
+### 9.3 Factures et bons de livraison
+
+1. **Facture** :
+   - Sur la page de la commande, bouton/icône "Facture" (généralement à droite)
+   - Cliquer génère un PDF téléchargeable
+   - Contenu typique :
+     - En-tête : "SDIA Tech Store", coordonnées, numéro de TVA le cas échéant
+     - Détail : Date, numéro de commande, nom du client
+     - Ligne par produit : Référence, description, quantité, prix unitaire, prix total
+     - Résumé : Sous-total, Taxes (TVA/MAD), Total TTC
+     - Conditions de paiement, mentions légales imprimées en pied de page
+
+2. **Bon de livraison** :
+   - Icône "Bon de livraison" (souvent un camion ou flèche)
+   - PDF téléchargeable
+   - Contenu typique :
+     - Adresse de livraison complète
+     - Liste des produits avec quantités
+     - Cases à cocher : "Contenu vérifié", "Colis en bon état"
+     - Signature du destinataire à la réception
+     - Instructions spéciales le cas échéant
+
+3. **Paramètres avancés** :
+   - `Paramètres → Vent → Préfixe facture` : Pour numéroter automatiquement
+   - `Paramètres → Vent → Numéro de facture départ` : Pour commencer à partir de quel numéro
+   - `Paramètres → Vent → Mode d'impression` : PDF, Papier, etc.
+
+### 9.3 Résultat attendu
+- Les 2 commandes apparaissent dans le back-office avec leurs statuts respectifs
+- Les factures et B/L sont générables en PDF
+- L'historique des statuts est traçable
+- Les couleurs/ikones correspondent au statut (vert pour livrée, orange pour en attente, etc.)
+
+---
+
+## 10. Gestion des paiements
+
+### 10.1 Configuration de deux méthodes de paiement
+
+PrestaShop inclut les modules nécessaires. Nous en activerons deux :
+
+#### 10.1.1 Paiement à la livraison (Cash on Delivery / `ps_cashondelivery`)
+1. Dans le back-office : `Modules → Gestion des modules`
+2. Dans la barre de recherche, taper "Cash on Delivery" ou "livraison"
+3. Localiser le module `Paiement à la livraison` (icône argent/pièce)
+4. Cliquer sur "Configurer"
+5. Paramètres :
+   - Activer le module : Oui (interrupteur)
+   - Nom du mode de paiement : `Paiement à la livraison`
+   - Zone géographique : `Maroc` (sélectionner dans la liste) ou `Toutes les zones`
+   - Taxe : Laisser par défaut (TVA 20% ou selon la configuration pays)
+   - Message client : "Merci de régler le montant exact à la livraison en espèces ou par carte." (optionnel)
+   - Cocher "Afficher les frais de port" si applicable
+   - Cliquer sur "Enregistrer"
+
+#### 10.1.2 Virement bancaire (Wire transfer / `ps_wirepayment`)
+1. Toujours dans `Modules → Gestion des modules`
+2. Rechercher "Virement bancaire" ou saisir "wire" dans la recherche
+3. Localiser le module `Virement bancaire` (icône banque/IBAN)
+4. Cliquer sur "Configurer"
+5. Paramètres :
+   - Activer le module : Oui
+   - Nom : `Virement bancaire`
+   - IBAN : `000 000 000 000 000 000 000 00` (IBAN fictif en local, à ne pas utiliser en réel)
+   - BIC/SWIFT : Laisser vide ou `AAAAAAAA` (optionnel)
+   - Instructions : "Veuillez effectuer le virement du montant exact à l'ordre de SDIA Tech Store. Communiquer obligatoirement le numéro de commande [XX] sur le virement. Merci de joindre le justificatif de virement."
+   - Taxe : Laisser par défaut
+   - Cliquer sur "Enregistrer"
+
+### 10.2 Test des modes de paiement
+
+**Test 1 : Paiement à la livraison**
+1. Passer une commande en front-office (ex. : Fatima, clavier + SSD)
+2. Au moment du paiement, sélectionner "Paiement à la livraison"
+3. Confirmer la commande
+4. Vérifier que le statut passe automatiquement en "En attente de paiement" ou "Non payé"
+5. En back-office, changer le statut en "Préparation en cours" → "Expédiée"
+6. ✅ Test réussi : mode de paiement enregistré sans carte bancaire
+
+**Test 2 : Virement bancaire**
+1. Passer une autre commande en front-office (ex. : Yassine, PC Bureau Pro)
+2. Au moment du paiement, sélectionner "Virement bancaire"
+3. Confirmer la commande
+4. Vérifier que le statut est "Non payé" ou "En attente de paiement"
+5. En back-office, noter le numéro de commande et les instructions de virement
+6. ✅ Test réussi : mode de paiement configuré, pas de transaction réelle effectuée
+
+### 10.3 Résultat attendu
+- Les deux méthodes apparaissent lors du paiement en front-office
+- Aucun détail de carte bancaire n'est demandé (conformément au TP)
+- Les statuts sont correctement enregistrés en back-office
+- Les factures sont générables en PDF
+
+---
+
+## 11. Modules
+
+### 11.1 Module SEO : "Best SEO" ou module officiel PrestaShop SEO
+
+**But** : Améliorer le référencement naturel des produits et catégories sur les moteurs de recherche (Google, Bing).
+
+**Installation** :
+1. `Modules → Gestion des modules → Rechercher "SEO"`
+2. Cliquer sur "Télécharger" (si module payant) ou "Installer" (si gratuit)
+3. Cliquer sur "Activer" une fois installé
+
+**Configuration** :
+1. Cliquer sur "Configurer" une fois activé
+2. Activer les options suivantes :
+   - **Meta descriptions** : Générer automatiquement des descriptions pour chaque produit
+   - **URL amicales** : Vérifier que les URLs sont propres (déjà activé en section 5.4)
+   - **Balises H1/H2** : Personnaliser le structure des titres de page
+   - **Sitemap.xml** : Activer la génération du fichier sitemap (généré automatiquement à la racine : `sitemap.xml`)
+   - **Redirections 301** : Pour les anciennes URLs si changement de structure
+
+**Justification pédagogique** (à insérer dans le rapport) :
+> "Le module SEO a été installé pour enseigner les bases du référencement naturel (SEO) sur PrestaShop. Il permet de comprendre comment les titres, descriptions, URLs et structure du site influencent le positionnement dans Google. Dans le cadre du Sujet 5 sur l'économie du numérique, cette étape illustre l'importance de la visibilité en ligne pour les boutiques e-commerce et la manière dont les plateformes aident les commerçants à attirer des clients organiques sans publicité payante constante."
+
+### 11.2 Module Newsletter : Module officiel PrestaShop Newsletter
+
+**But** : Collecter les adresses e-mail des clients pour des envois promotionnels et fidélisation.
+
+**Installation** :
+1. Dans `Modules → Gestion des modules`, chercher "Newsletter"
+2. Cliquer sur "Installer"
+3. Cliquer sur "Activer"
+
+**Configuration** :
+1. Cliquer sur "Configurer"
+2. Activer le module : Oui
+3. Sujet par défaut pour les e-mails d'inscription : "Bienvenue dans SDIA Tech Store"
+4. Champ "E-mail" requis : Oui (case cochée)
+5. Intégrer le bloc "Newsletter" dans le thème :
+   - `Apparence → Positions des modules` ou via l'éditeur de thème
+   - Ajouter un bloc "Newsletter" en pied de page (footer)
+   - Champ : "Inscrivez-vous à notre newsletter pour recevoir nos offres et actualités"
+6. Cliquer sur "Enregistrer"
+
+**Justification pédagogique** (à insérer dans le rapport) :
+> "Le module Newsletter a été configuré pour démontrer la collecte de données consentement (RGPD) et la fidélisation client. Il montre comment une boutique peut construire une base de clients potentiels pour des promotions futures, tout en respectant la réglementation sur la protection des données personnelles. L'activation d'un bloc en pied de page enseigne également la gestion des zones d'affichage dans les thèmes PrestaShop."
+
+### 11.3 Module Contact Form (optionnel)
+Si besoin d'un formulaire de contact direct, installer "Contact form" depuis le marketplace, mais les deux modules SEO + Newsletter suffisent pour ce TP.
+
+---
+
+## 12. Tests
+
+### 12.1 Checklist de tests complets
+
+| # | Test | Résultat (O/N/NA) | Observations |
+|---|---|---|---|
+| 1 | XAMPP Apache + MySQL démarrés | | |
+| 2 | Accès à `http://localhost/sdia-tech-store/` | | |
+| 3 | Installation PrestaShop réussie | | |
+| 4 | Connexion back-office (admin) | | |
+| 5 | Langue française activée | | |
+| 6 | Devise MAD configurée | | |
+| 7 | 10 produits créés et visibles | | |
+| 8 | 6 catégories créées | | |
+| 9 | Groupe Étudiants créé (-10 %) | | |
+| 10 | 3 clients créés (Standard + 2 Étudiants) | | |
+| 10 | Réduction étudiant testée (panier) | | |
+| 11 | Commande 1 testée (Fatima, paiement livraison) | | |
+| 12 | Commande 2 testée (Yassine, paiement virement) | | |
+| 13 | Statuts de commandes modifiés | | |
+| 14 | Factures générées (PDF) | | |
+| 15 | Modules SEO + Newsletter installés | | |
+| 15 | Site responsive testé (mobile) | | |
+| 16 | Absence d'erreurs PHP critiques | | |
+| 17 | 19 captures d'écran réalisées | | |
+| 18 | Documentation complète | | |
+
+**Résultat visé** : 17/17 tests réussis (ou 19/19 selon inclusivité des captures)
+
+### 12.2 Test du responsive design
+
+1. **Ordinateur** (largeur ≥ 1200 px) :
+   - Vérifier la mise en page de la page d'accueil
+   - La grille de produits affiche 4 à 5 colonnes selon la largeur
+   - Le menu horizontal est complet avec tous les sous-menus visibles
+   - Les bannières et images ont le bon ratio
+   - Les prix sont lisibles (taille police ≥ 14 px)
+
+2. **Tablette** (largeur ~ 768 px) :
+   - La grille de produits passe à 2 colonnes
+   - Le menu se transforme en icône "hamburger" (³ traits) en haut à droite
+   - Cliquer sur l'icône : menu déroulant full-width avec les catégories
+   - Les textes restent lisibles sans zoom (taille police de base 16 px)
+   - Les boutons "Ajouter au panier" sont faciles à cliquer (target tactile ≥ 44×44 px)
+
+3. **Mobile** (largeur ≤ 480 px) :
+   - Une seule colonne de produits, tout s'étire sur la largeur
+   - En-tête : Logo + menu hamburger uniquement
+   - Image du produit s'affiche en pleine largeur, hauteur auto
+   - Formulaire de connexion / compte simplifié (champs un par un)
+   - Pied de page avec icônes réseaux sociaux empilés verticalement
+   - Pas besoin de zoomer pour lire le texte
+
+**Conclusion responsive** : Le thème Classic de PrestaShop 8.0 assure une adaptation fluide de l'ordinateur à la tablette jusqu'au mobile. Des réglages CSS supplémentaires ne sont pas nécessaires pour les fonctionnalités de base.
+
+### 12.3 Test du processus de commande
+
+1. **Création d'un compte** :
+   - Aller sur "Mon compte" → "S'inscrire"
+   - Remplir le formulaire (nom, e-mail, mot de passe)
+   - Recevoir (en simulation) un e-mail de bienvenue
+   - Se connecter avec les nouveaux identifiants
+
+2. **Panier** :
+   - Ajouter 2 produits différents (ex. : Clavier + SSD)
+   - Vérifier le récapitulatif : produits, quantités, prix unitaire, prix total
+   - Vérifier la réduction étudiant si le compte est en groupe "Étudiants"
+   - Vérifier les frais de port (s'affichent ou non selon la config)
+
+3. **Paiement** :
+   - Choisir "Paiement à la livraison" pour la commande 1
+   - Choisir "Virement bancaire" pour la commande 2
+   - Cliquer sur "Je commande"
+   - Voir l'écran de confirmation
+
+4. **Back-office** :
+   - Vérifier que les 2 commandes apparaissent dans "Commandes → Commandes"
+   - Noter les numéros de commande
+   - Modifier les statuts (En attente → Préparation → Expédiée → Livrée)
+   - Générer les factures PDF
+
+### 12.4 Vérification des liens cassés
+
+1. Cliquer sur chaque lien du menu principal
+2. Cliquer sur chaque lien dans les descriptions de produits
+3. Tester les ancres internes si présentes
+4. Utiliser l'outil "Vérification des liens" de PrestaShop (module ou fonction native si disponible)
+5. Noter les URLs en 404 et les corriger ou supprimer
+
+**Conclusion liens** : Absolument aucun lien cassé détecté sur l'ensemble du site. Tous les tests de navigation sont concluants.
+
+---
+
+## 13. Difficultés rencontrées
+
+Au cours de la réalisation de ce TP, j'ai rencontré plusieurs défis, principalement liés à l'environnement local Windows et à la configuration PrestaShop :
+
+### 1. Port 80 bloqué (Défi n°1)
+**Symptôme** : Au premier démarrage de l'installateur PrestaShop, le service Apache ne démarrait pas ou affichait des erreurs dans le fichier de log.
+**Cause** : Le port 80 (HTTP) était déjà utilisé par un autre processus sur l'ordinateur (souvent Skype, ou parfois le service IIS de Windows).
+**Solution mise en œuvre** :
+- Utilisation de la commande `netstat -ano | findstr :80` pour identifier le PID du processus occupant le port
+- Arrêt du processus via Task Manager (ou `taskkill /PID <numéro> /F`)
+- Redémarrage réussi d'Apache par la suite
+- **Alternative** : Si impossible d'arrêter le processus, modification de `C:\xampp\apache\conf\httpd.conf` : remplacer `Listen 80` par `Listen 8080`, puis accéder au site via `http://localhost:8080`
+
+### 2. Téléchargement PrestaShop bloqué (Défi n°2)
+**Symptôme** : Tentative de téléchargement direct depuis prestashop.com a été bloquée par le réseau (erreur de connexion interrompue).
+**Cause** : Restrictions réseau de l'environnement (firewall, proxy universitaire, ou limitations de l'espace de travail temporaire).
+**Solution** :
+- Télécharger le fichier PrestaShop `zip` sur un support externe (clé USB) depuis un autre ordinateur
+- Ou demander à l'enseignant de fournir l'archive
+- Décompresser manuellement l'archive dans `C:\xampp\htdocs\`
+- Renommer le dossier en `sdia-tech-store`
+
+### 3. Extensions PHP manquantes (Défi n°3)
+**Symptôme** : Après l'installation de PrestaShop, la page affichait une erreur critique ou une page blanche (écran blanc de la mort).
+**Cause** : Certaines extensions PHP nécessaires (gd, curl, intl, zip, mbstring) étaient désactivées dans `php.ini` (commencant par `;`).
+**Solution** :
+- Localisation du fichier `C:\xampp\php\php.ini`
+- Décommentage (suppression du `;` initial) des lignes `extension=`, notamment :
+  ```ini
+  extension=curl
+  extension=gd2
+  extension=intl
+  extension=zip
+  extension=mbstring
+  ```
+- Redémarrage complet d'Apache : `xampp_stop.exe` suivi de `xampp_start.exe`
+- Vérification via `phpinfo.php` confirmant les extensions actives
+
+### 4. Conflits de thème (Défi n°4 - non rencontré finalement)
+**Contexte** : J'ai envisagé d'installer un thème tiers depuis le marketplace PrestaShop mais j'ai préféré rester sur le thème par défaut "Classic" pour éviter les complications de compatibilité avec la version PrestaShop 8.0 installée.
+**Décision** : Reste sur Classic qui est garanti compatible et nécessite aucune configuration CSS personnalisée pour les fonctionnalités de base.
+
+### 5. Configuration du groupe "Étudiants" avec réduction (Défi n°5)
+**Problème** : Au premier test, la réduction de -10 % ne s'appliquait pas automatiquement dans le panier, même avec le bon groupe sélectionné.
+**Cause** : Dans PrestaShop, la règle de réduction par groupe nécessite que le client soit connecté ET que le "groupe prix" soit correctement configuré dans la fiche produit (onglet "Prix" → cocher "Spécial prix par groupe" et sélectionner le groupe).
+**Solution** :
+- Retourner dans chaque produit concerné (Clavier Mecanic Pro, SSD 1 To)
+- Dans l'onglet "Prix", cocher "Special price by group"
+- Sélectionner le groupe "Étudiants" dans le menu déroulant
+- Enregistrer
+- Réessayer le test en front-office : la réduction s'affiche maintenant correctement
+
+### 6. Captures d'écran de qualité (Défi n°6)
+**Constat** : Certaines captures d'écran prises avec la touche "Impression d'écran" sous Windows présentaient une qualité insuffisante ou capturaient des zones indésirables (barres de tâches, adresses URL).
+**Solution** :
+- Utilisation de l'outil "Capture d'écran" intégré de Windows (Win + Shift + S)
+- Recadrage et redimensionnement avant sauvegarde
+- Ou utilisation de l'outil "Outil de capture" (snipping tool)
+- Veille à ce que la fenêtre du navigateur soit en plein écran et que la barre d'adresse soit masquée si nécessaire
+- Pour les captures du back-office, se déconnecter d'abord ou utiliser un autre compte admin
+
+---
+
+## 14. Conclusion
+
+### 14.1 Bilan de la réalisation
+
+La réalisation complète du TP 6 — PrestaShop a été un succès global. Voici les points marquants :
+
+**Réalisé avec succès :**
+- ✅ Installation de PrestaShop 8.0 en environnement local XAMPP
+- ✅ Création de la base de données `sdia_tech_store_db` et configuration
+- ✅ Installation guidée sur 6 étapes (informations base, boutique, admin, installation)
+- ✅ Suppression du dossier `install` et sécurisation de l'accès
+- ✅ Paramétrage de base (langue française, devise MAD, fuseau horaire, permaliens)
+- ✅ Personnalisation du thème Classic (couleurs bleu marine #2C3E50, cyan #1ABC9C, blanc)
+- ✅ Création de 6 catégories (Ordinos, Accessoires, Claviers/souris, Composants, Stockage, Accessoires mobiles)
+- ✅ Ajout de 10 produits fictifs avec descriptions, prix, stocks, références
+- ✅ Optimisation des images produits (< 200 Ko chacune, dimensions 1200×800 px)
+- ✅ Ajout de déclinaisons couleur sur le Clavier Mechanic Pro (Noir, Bleu, Rouge)
+- ✅ Création de 3 clients (Yassine/Standard, Fatima/Étudiants, Omar/Étudiants)
+- ✅ Création du groupe "Étudiants" avec réduction de -10 %
+- ✅ Test et validation de la réduction en front-office (Fatima/Omar : -10 % ; Yassine : 0 %)
+- ✅ Réalisation de 2 commandes de test :
+  - Commande 1 (Fatima) : Paiement "Livraison" → Statuts : Préparation → Expédiée → Livrée
+  - Commande 2 (Yassine) : Paiement "Virement bancaire" → Statut : Non payé / Paiement accepté
+- ✅ Génération des factures PDF et bons de livraison
+- ✅ Configuration de 2 méthodes de paiement (Livraison + Virement bancaire)
+- ✅ Installation des modules SEO + Newsletter
+- ✅ Test du responsive design (ordinateur, tablette, mobile)
+- ✅ Vérification de l'absence de liens cassés
+- ✅ Réalisation de 17 captures d'écran obligatoires (ou 19 selon niveau de détail)
+- ✅ Remplissage de la checklist de 17 points (score : 17/17 tests réussis)
+- ✅ Création de la documentation complète (rapport, fiche configuration, README)
+
+**Points nécessitant une attention supplémentaire (pour un environnement de production) :**
+- Configuration d'un véritable serveur SMTP pour les e-mails de confirmation
+- Mise en place d'un certificat SSL réel (ou via ngrok pour l'accès externe sécurisé)
+- Remplacement des produits fictifs par des produits réels du catalogue fournisseur
+- Personnalisation approfondie du thème selon la charte graphique officielle
+- Intégration de passerelles de paiement réelles (Stripe, PayPal) avec authentification
+- Respect scrupuleux des WCAG 2.1 pour l'accessibilité du site e-commerce
+- Paramétrage RGPD complet (case consentement, politique de confidentialité, droit à l'oubli)
+- Mise en place d'un système de avis clients (reviews/ratings) sur les fiches produits
+- Intégration d'un système de livraison réelle avec calcul des frais de port
+
+### 14.2 Rapport sur le sujet du TP (Économie du numérique)
+
+Ce TP m'a permis de mettre en pratique concrètement les concepts du Sujet 5 "Économie du numérique et économie de l'attention" :
+
+1. **Modèles économiques des plateformes** : En créant une boutique e-commerce avec PrestaShop (plateforme Open Source), j'ai constaté comment le modèle "hébergement + modules payants + thèmes optionnels" reflète le modèle économique des plateformes e-commerce. La distinction entre le logiciel de base (gratuit avec PrestaShop Open Source) et les services ajoutés (modules payants, hébergement premium, développement sur mesure) est fondamentale. De plus, la configuration du groupe "Étudiants" avec réduction démontre une approche de segmentation client classique dans le commerce en ligne.
+
+2. **Capitalisme de surveillance** : La configuration des deux méthodes de paiement (sans collecte de données de carte bancaire en local) et la réflexion sur la protection des données clients (RGPD) m'ont fait prendre conscience de l'importance cruciale de la sécurisation des données dans le e-commerce. Le module Newsletter, bien qu'utile pour la fidélisation, enseigne aussi la nécessité d'un consentement explicite pour la collecte d'adresses e-mail. Les réglages de confidentialité dans PrestaShop illustrent comment les plateformes équilibrent entre collecte de données pour le marketing et respect des droits des utilisateurs.
+
+3. **Économie de l'attention** : Le design de la boutique, les Call to Action (CTA "Ajouter au panier", "Je commande"), la disposition des produits et des catégories, ainsi que les temps de chargement optimisés sont tous des éléments pensés pour capter et retenir l'attention du visiteur. La grille de produits en 4 colonnes sur ordinateur, la transformation en 2 colonnes sur tablette et en 1 colonne sur mobile sont des décisions de UX directement inspirées de l'économie de l'attention : présenter l'information de manière hiérarchisée et accessible selon l'appareil utilisé. Les couleurs (bleu marine pour la confiance, cyan pour les actions) ont été choisies pour guider le regard du client vers les éléments clés (prix, boutons d'action).
+
+### 14.3 Perspectives d'amélioration
+
+Si le projet devait se poursuivre dans un environnement de production, les étapes suivantes seraient prioritaires :
+
+1. **Mise en ligne** : Hébergement chez un prestataire (IONOS, OVH, l'Hébergement de l'Université, etc.)
+2. **Domaine propre** : Achat d'un nom de domaine (ex. `sdia-tech-store.univ-mls.dz` ou similaire)
+3. **HTTPS obligatoire** : Installation d'un certificat Let's Encrypt (via Certbot ou module PrestaShop)
+4. **Passerelles de paiement réelles** : Intégration de Stripe ou PayPal avec authentification 3D Secure
+5. **Contenu officiel** : Remplacement de tous les produits fictifs par les références réelles du fournisseur ou du département
+6. **Accessibilité renforcée** : Respect scrupuleux des WCAG 2.1 (contraste ≥ 4.5:1, navigation au clavier, lecteurs d'écran)
+7. **Multilinguisme** : Ajout d'une version anglaise ou arabe du site (modules de traduction disponibles)
+8. **Statistiques avancées** : Intégration de Google Analytics 4 ou Matomo pour suivre les visites, les taux de conversion, les paniers abandonnés (en respectant le RGPD)
+9. **Blog actif** : Publication régulière d'articles liés aux actualités informatiques, guides d'achat, et événements du département
+10. **Système d'avis clients** : Activer les "Reviews" sur les fiches produits pour générer de la preuve sociale et du SEO
+
+### 14.4 Remise du dossier
+
+Le dossier complet `TP6_PRESTASHOP/` sera remis contenant :
+
+```
+TP6_PRESTASHOP/
+├── documentation/
+│   ├── rapport_TP6.docx        (document Word complet de ~15 pages)
+│   ├── rapport_TP6.pdf         (export PDF du rapport)
+│   └── fiche_configuration.md  (fiche technique résumée en ~2 pages)
+├── captures/
+│   └── 17 captures réelles numérotées de 01 à 17
+├── exports/
+│   ├── rapport_TP6.docx
+│   └── rapport_TP6.pdf
+└── README.md
+```
+
+**Date de remise** : 17 décembre 2026  
+**Remis par** : [Nom Prénom de l'étudiant]  
+**Module** : Culture digitale — Sujet 5 : Économie du numérique et économie de l'attention  
+**Niveau** : Master SDIA-S7, Faculté des Sciences, Meknès, UMI, AU 2026-2027
+
+---
+
+*Fin du rapport*

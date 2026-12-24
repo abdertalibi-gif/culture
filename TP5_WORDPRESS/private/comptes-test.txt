@@ -1,0 +1,4 @@
+Comptes pédagogiques WordPress — domaine .example réservé aux tests; aucune adresse de courrier réelle.
+Ne pas publier ce fichier. Les mots de passe sont générés localement pour les vérifications de rôles.
+editeur_sdia | editor | editeur@culture-digitale.example | Az*O[Ogvz5QR:U$_liqX4+#F!T5g
+auteur_sdia | author | auteur@culture-digitale.example | KB>}9&5JCjJ .s-!5V3CZbE%Kt2c

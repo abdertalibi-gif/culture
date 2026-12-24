@@ -1,0 +1,29 @@
+# Dépendances & caches
+node_modules/
+npm-debug.log*
+.npm/
+
+# Sauvegardes privées et dumps de bases
+.backups/
+*.sql
+*.sql.gz
+*.dump
+*.bak
+
+# Secrets, identifiants et variables d'environnement
+.env
+.env.*
+!.env.example
+TP5_WORDPRESS/private/
+TP6_PRESTASHOP/private/
+*credentials*.txt
+*comptes-test*.txt
+*.key
+*.pem
+
+# Fichiers temporaires et système
+.tmp_*/
+dist/
+.DS_Store
+Thumbs.db
+*.log

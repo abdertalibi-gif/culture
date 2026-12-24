@@ -1,0 +1,45 @@
+<%- include('partials/header') %>
+<header class="page-hero">
+    <div class="wrap">
+        <div class="section-kicker"><%= kicker %></div>
+        <h1><%= heading %></h1>
+        <% if (lead) { %>
+            <div class="page-hero__lead"><p><%= lead %></p></div>
+        <% } %>
+    </div>
+</header>
+<section class="wrap archive-section">
+    <div class="category-links" aria-label="Filtrer par catégorie">
+        <a class="page-numbers <%= !activeCategory ? 'current' : '' %>" href="/actualites">Toutes</a>
+        <% categories.forEach((cat) => { %>
+            <a class="page-numbers <%= activeCategory && activeCategory.slug === cat.slug ? 'current' : '' %>" href="/categorie/<%= cat.slug %>"><%= cat.name %></a>
+        <% }); %>
+    </div>
+    <div class="article-grid">
+        <% if (articles.length > 0) { %>
+            <% articles.forEach((article) => { %>
+                <article class="article-card">
+                    <a class="article-card__image" href="/articles/<%= article.slug %>">
+                        <% if (article.image) { %>
+                            <img src="<%= article.image.src %>" alt="<%= article.title %>">
+                        <% } else { %>
+                            <span class="image-placeholder" aria-hidden="true">CD</span>
+                        <% } %>
+                    </a>
+                    <div class="article-card__body">
+                        <div class="article-meta">
+                            <a href="/categorie/<%= article.category.slug %>"><%= article.category.name %></a>
+                            <span><%= article.dateLabel %></span>
+                        </div>
+                        <h2><a href="/articles/<%= article.slug %>"><%= article.title %></a></h2>
+                        <p><%= article.excerpt %></p>
+                        <a class="text-link" href="/articles/<%= article.slug %>">Lire l’article <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+            <% }); %>
+        <% } else { %>
+            <p>Aucun article pour le moment.</p>
+        <% } %>
+    </div>
+</section>
+<%- include('partials/footer') %>

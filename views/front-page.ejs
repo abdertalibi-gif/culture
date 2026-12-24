@@ -1,0 +1,116 @@
+<%- include('partials/header') %>
+<section class="hero">
+    <div class="hero__grid wrap">
+        <div class="hero__copy">
+            <p class="eyebrow"><span class="eyebrow__dot"></span> Master SDIA-S7 · Module Culture digitale · Sujet 5</p>
+            <h1>Économie du numérique et <span>économie de l’attention.</span></h1>
+            <p class="hero__lead">Un portail académique de recherche et d’analyse critique consacré aux modèles des GAFAM, au capitalisme de surveillance, au microtravail et au débat sur la rémunération des données personnelles.</p>
+            <div class="hero__actions">
+                <a class="button" href="/articles/modeles-economiques-gafam-capitalisme-surveillance">Lire le dossier Sujet 5 <span aria-hidden="true">→</span></a>
+                <a class="text-link" href="/debat-donnees">Participer au débat <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="hero__meta"><span>Master SDIA-S7</span><span>GAFAM · Attention · Microtravail</span><span>Meknès, Maroc</span></div>
+        </div>
+        <div class="hero-art" aria-label="Illustration abstraite des réseaux numériques">
+            <% if (homePage.featuredImage) { %>
+                <img class="hero-art__image" src="<%= homePage.featuredImage.src %>" alt="">
+            <% } else { %>
+                <div class="hero-art__fallback" aria-hidden="true"><span class="orbit orbit--one"></span><span class="orbit orbit--two"></span><span class="orbit orbit--three"></span><span class="core">SDIA</span><i class="node node--one"></i><i class="node node--two"></i><i class="node node--three"></i></div>
+            <% } %>
+            <div class="hero-art__caption"><span class="pulse"></span> Plateformes · Données · Régulation</div>
+        </div>
+    </div>
+    <div class="hero__base wrap"><span>Une culture numérique pour agir avec discernement</span><span class="hero__scroll">Explorer <span aria-hidden="true">↓</span></span></div>
+</section>
+
+<section class="intro-section section-pad wrap">
+    <div class="section-kicker">01 / La démarche académique</div>
+    <div class="intro-grid">
+        <h2>Relier les savoirs aux enjeux du monde numérique.</h2>
+        <div class="intro-copy">
+            <%- homePage.contentHtml %>
+            <a class="text-link" href="/a-propos">En savoir plus sur le projet <span aria-hidden="true">→</span></a>
+        </div>
+    </div>
+</section>
+
+<section class="domains section-pad">
+    <div class="wrap">
+        <div class="section-top">
+            <div>
+                <div class="section-kicker">02 / Axes du Sujet 5</div>
+                <h2>Quatre piliers pour comprendre les plateformes.</h2>
+            </div>
+            <p>Trois études de niveau Master, des tableaux comparatifs et un dossier de débat universitaire appuyés sur des sources vérifiables.</p>
+        </div>
+        <div class="domain-grid">
+            <a class="domain-item" href="/gafam"><span class="domain-index">01</span><span class="domain-symbol" aria-hidden="true">✳</span><h3>GAFAM &amp; Surveillance</h3><p>Google, Meta, Amazon, Apple, Microsoft : effets de réseau et monétisation des données.</p><span class="domain-arrow" aria-hidden="true">↗</span></a>
+            <a class="domain-item" href="/economie-attention"><span class="domain-index">02</span><span class="domain-symbol" aria-hidden="true">▦</span><h3>Économie de l’attention</h3><p>Herbert Simon, algorithmes de recommandation et captation du temps humain.</p><span class="domain-arrow" aria-hidden="true">↗</span></a>
+            <a class="domain-item" href="/microtravail"><span class="domain-index">03</span><span class="domain-symbol" aria-hidden="true">⌘</span><h3>Microtravail</h3><p>Annotation, alignement IA, modération et travail invisible derrière les plateformes.</p><span class="domain-arrow" aria-hidden="true">↗</span></a>
+            <a class="domain-item" href="/debat-donnees"><span class="domain-index">04</span><span class="domain-symbol" aria-hidden="true">◇</span><h3>Débat sur les données</h3><p>Faut-il rémunérer nos données personnelles ? Pour, contre et troisième voie.</p><span class="domain-arrow" aria-hidden="true">↗</span></a>
+        </div>
+    </div>
+</section>
+
+<section class="learning-section section-pad wrap">
+    <div class="learning-panel">
+        <div>
+            <div class="section-kicker">03 / Livrables &amp; rapport académique</div>
+            <h2>Consulter l’ouvrage complet TP5 &amp; TP6.</h2>
+            <p>Accédez au rapport universitaire (PDF, Word DOCX, Markdown), aux audits factuels TP5 WordPress et TP6 PrestaShop ainsi qu’à l’étude complète du Sujet 5.</p>
+            <a class="button button--light" href="/rapport">Ouvrir le rapport PDF <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="learning-art" aria-hidden="true">
+            <span class="learning-art__ring"></span>
+            <span class="learning-art__ring learning-art__ring--two"></span>
+            <span class="learning-art__label">SDIA<br>×<br>SUJET 5</span>
+        </div>
+    </div>
+</section>
+
+<section class="latest section-pad wrap">
+    <div class="section-top">
+        <div>
+            <div class="section-kicker">04 / Études phares du Sujet 5</div>
+            <h2>Trois articles académiques approfondis.</h2>
+        </div>
+        <a class="text-link" href="/actualites">Tous les articles (8) <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="article-grid">
+        <% if (latestArticles.length > 0) { %>
+            <% latestArticles.forEach((article) => { %>
+                <article class="article-card">
+                    <a class="article-card__image" href="/articles/<%= article.slug %>">
+                        <% if (article.image) { %>
+                            <img src="<%= article.image.src %>" alt="<%= article.title %>">
+                        <% } else { %>
+                            <span class="image-placeholder" aria-hidden="true">CD</span>
+                        <% } %>
+                    </a>
+                    <div class="article-card__body">
+                        <div class="article-meta">
+                            <a href="/categorie/<%= article.category.slug %>"><%= article.category.name %></a>
+                            <span><%= article.dateLabel %></span>
+                        </div>
+                        <h3><a href="/articles/<%= article.slug %>"><%= article.title %></a></h3>
+                        <p><%= article.excerpt %></p>
+                        <a class="text-link" href="/articles/<%= article.slug %>">Lire l’article <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+            <% }); %>
+        <% } else { %>
+            <p>Les prochains articles sont en préparation.</p>
+        <% } %>
+    </div>
+</section>
+
+<section class="closing-cta">
+    <div class="wrap closing-cta__inner">
+        <div>
+            <div class="section-kicker">Une question, une idée, un projet ?</div>
+            <h2>La conversation commence ici.</h2>
+        </div>
+        <a class="button button--light" href="/contact">Entrer en contact <span aria-hidden="true">↗</span></a>
+    </div>
+</section>
+<%- include('partials/footer') %>

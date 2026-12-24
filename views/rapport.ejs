@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+<section class="page-hero">
+    <div class="wrap">
+        <p class="eyebrow">Master SDIA-S7 · Livrables académiques</p>
+        <h1>Rapport complet TP5, TP6 &amp; Sujet 5 (86 pages)</h1>
+        <p class="page-lead">Consultez directement la version PDF définitive ci-dessous ou téléchargez l’ensemble des six livrables officiels générés (PDF, Word DOCX, Markdown, table des matières, bibliographie et rapport de validation).</p>
+        <div class="hero__actions">
+            <a class="button button--primary" href="/rapport/pdf?download=1">Télécharger le PDF complet (3,3 Mo)</a>
+            <a class="button button--secondary" href="/rapport/download/RAPPORT_FINAL_TP5_TP6.docx">Télécharger le Word (.docx)</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <h2 style="margin-bottom: 1rem;">Aperçu du PDF intégral (86 pages A4)</h2>
+        <div style="border: 1px solid #cbd6e2; border-radius: 10px; overflow: hidden; background: #f4f7fb; margin-bottom: 2.5rem;">
+            <iframe
+                src="/rapport/pdf"
+                title="Rapport final TP5 WordPress, TP6 PrestaShop et dossier Sujet 5 (86 pages PDF)"
+                style="width: 100%; height: 78vh; min-height: 620px; border: 0; display: block;"
+            ></iframe>
+        </div>
+
+        <h2 style="margin-bottom: 1rem;">Tous les livrables disponibles</h2>
+        <div class="grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
+            <% deliverables.forEach((item) => { %>
+                <article style="border: 1px solid #dce4ee; border-radius: 10px; padding: 1.1rem 1.25rem; background: #fff;">
+                    <p style="font-size: 0.78rem; font-weight: 700; color: #286cf0; letter-spacing: 0.04em; margin: 0 0 0.35rem;"><%= item.format %></p>
+                    <h3 style="font-size: 1rem; margin: 0 0 0.35rem; word-break: break-word;"><%= item.filename %></h3>
+                    <p style="font-size: 0.9rem; color: #526071; margin: 0 0 0.9rem;"><%= item.label %></p>
+                    <a class="button button--secondary" href="<%= item.href %>" style="font-size: 0.88rem; padding: 0.45rem 0.9rem;">Télécharger</a>
+                </article>
+            <% }) %>
+        </div>
+    </div>
+</section>
+<%- include('partials/footer') %>

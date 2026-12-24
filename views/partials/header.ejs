@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= pageTitle %></title>
+    <meta name="description" content="<%= metaDescription %>">
+    <meta property="og:title" content="<%= pageTitle %>">
+    <meta property="og:description" content="<%= metaDescription %>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+    <div class="site-header__inner wrap">
+        <a class="brand" href="/" aria-label="Culture Digitale SDIA, accueil">
+            <span class="brand__mark" aria-hidden="true">CD</span>
+            <span class="brand__text"><strong>Culture Digitale</strong><small>Master SDIA · Meknès</small></span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation-principale">
+            <span class="nav-toggle__bars" aria-hidden="true"></span><span class="screen-reader-text">Ouvrir le menu</span>
+        </button>
+        <nav class="site-nav" id="navigation-principale" aria-label="Navigation principale">
+            <ul class="site-nav__list site-nav__list--compact">
+                <% navigationItems.forEach((item) => { %>
+                    <li class="<%= activeSlug === item.slug ? 'current-menu-item' : '' %>">
+                        <a href="<%= item.href %>"><%= item.label %></a>
+                    </li>
+                <% }); %>
+            </ul>
+        </nav>
+    </div>
+</header>
+<main id="contenu">

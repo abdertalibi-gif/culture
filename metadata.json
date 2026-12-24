@@ -1,0 +1,5 @@
+{
+  "name": "Culture Digitale SDIA",
+  "description": "Portail éditorial responsive pour le Master SDIA (Faculté des Sciences, Université Moulay Ismaïl, Meknès), migré depuis le thème WordPress vers Express et EJS.",
+  "requestFramePermissions": []
+}

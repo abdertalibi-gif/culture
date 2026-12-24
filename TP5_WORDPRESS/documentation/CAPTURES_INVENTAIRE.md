@@ -1,24 +1,28 @@
-# Inventaire et validation des captures
+# Inventaire et validation des captures — TP5 WordPress
 
-**Dossier :** `C:\Users\Abde\Desktop\wordpress\TP5_WORDPRESS\documentation\captures`  
-**Contrôle :** 18 décembre 2026  
-**Règle :** fichier décodé comme image, signature PNG vérifiée, dimensions 1100 × 700. Les dates de création et de dernière modification ci-dessous sont celles retournées par Windows; les fichiers remplacés conservent leur date de création historique.
+**Dossier local :** `TP5_WORDPRESS/documentation/captures/`  
+**Contrôle binaire final :** 24 décembre 2026 (signature PNG + décodage largeur/hauteur vérifiés par script Python)  
+**Règle :** aucune image artificielle ni capture issue d’Internet n’est utilisée.
 
-| Nom | Chemin absolu | Octets | Création Windows | Modification Windows | Dimensions | État |
-|---|---|---:|---|---|---:|---|
-| `01_accueil.png` | `C:\Users\Abde\Desktop\wordpress\TP5_WORDPRESS\documentation\captures\01_accueil.png` | 22 003 | 2026-12-18 10:16:00 | 2026-12-18 15:14:28 | 1100 × 700 | Valide; page publique |
-| `02_tableau_de_bord.png` | `C:\Users\Abde\Desktop\wordpress\TP5_WORDPRESS\documentation\captures\02_tableau_de_bord.png` | 63 337 | 2026-12-18 10:16:04 | 2026-12-18 15:14:31 | 1100 × 700 | Valide; tableau de bord |
-| `03_pages_wordpress.png` | `C:\Users\Abde\Desktop\wordpress\TP5_WORDPRESS\documentation\captures\03_pages_wordpress.png` | 37 056 | 2026-12-18 10:16:08 | 2026-12-18 15:14:34 | 1100 × 700 | Valide; liste réelle des pages |
-| `04_edition_page.png` | `C:\Users\Abde\Desktop\wordpress\TP5_WORDPRESS\documentation\captures\04_edition_page.png` | 74 214 | 2026-12-18 11:03:05 | 2026-12-18 11:31:19 | 1100 × 700 | Valide; éditeur Gutenberg d’une page existante |
-| `05_articles.png` | `C:\Users\Abde\Desktop\wordpress\TP5_WORDPRESS\documentation\captures\05_articles.png` | 35 593 | 2026-12-18 11:03:13 | 2026-12-18 11:31:22 | 1100 × 700 | Valide; liste réelle des articles |
-| `06_categories.png` | `C:\Users\Abde\Desktop\wordpress\TP5_WORDPRESS\documentation\captures\06_categories.png` | 55 590 | 2026-12-18 11:03:21 | 2026-12-18 11:31:25 | 1100 × 700 | Valide; catégories réelles |
-| `07_menus.png` | `C:\Users\Abde\Desktop\wordpress\TP5_WORDPRESS\documentation\captures\07_menus.png` | 23 123 | 2026-12-18 11:03:29 | 2026-12-18 11:31:28 | 1100 × 700 | Valide; éditeur réel de navigation par blocs |
-| `08_extensions.png` | `C:\Users\Abde\Desktop\wordpress\TP5_WORDPRESS\documentation\captures\08_extensions.png` | 53 384 | 2026-12-18 11:03:37 | 2026-12-18 11:31:30 | 1100 × 700 | Valide; extensions installées et états |
-| `09_wpforms.png` | — | — | — | — | — | Absente : WPForms Lite n’est pas installé |
-| `10_wordfence.png` | — | — | — | — | — | Absente : Wordfence n’est pas installé |
-| `11_utilisateurs.png` | `C:\Users\Abde\Desktop\wordpress\TP5_WORDPRESS\documentation\captures\11_utilisateurs.png` | 34 124 | 2026-12-18 10:16:28 | 2026-12-18 15:14:37 | 1100 × 700 | Valide; compte et rôle réellement configurés |
-| `12_apparence.png` | `C:\Users\Abde\Desktop\wordpress\TP5_WORDPRESS\documentation\captures\12_apparence.png` | 74 967 | 2026-12-18 10:16:31 | 2026-12-18 15:14:41 | 1100 × 700 | Valide; thème actif et thèmes installés |
+| Nom | Octets | Dimensions | État vérifié |
+|---|---:|---:|---|
+| `01_accueil.png` | 22 003 | 1100 × 700 | Valide — page publique WordPress de démarrage |
+| `02_tableau_de_bord.png` | 63 337 | 1100 × 700 | Valide — tableau de bord administrateur |
+| `03_pages_wordpress.png` | 37 056 | 1100 × 700 | Valide — liste réelle des pages |
+| `04_edition_page.png` | 74 214 | 1100 × 700 | Valide — éditeur Gutenberg d’une page existante |
+| `05_articles.png` | 35 593 | 1100 × 700 | Valide — liste réelle des articles |
+| `06_categories.png` | 55 590 | 1100 × 700 | Valide — catégories réelles |
+| `07_menus.png` | 23 123 | 1100 × 700 | Valide — éditeur réel de navigation par blocs |
+| `08_extensions.png` | 53 384 | 1100 × 700 | Valide — extensions installées et états |
+| `09_wpforms.png` | — | — | **Absente** — WPForms Lite non installé sur WordPress local |
+| `10_wordfence.png` | — | — | **Absente** — Wordfence non installé sur WordPress local |
+| `11_utilisateurs.png` | 34 124 | 1100 × 700 | Valide — compte `admin_sdia` configuré (Administrateur seul) |
+| `12_apparence.png` | 74 967 | 1100 × 700 | Valide — thème actif `ipsum` et thèmes installés |
+| `13_accueil_mobile.png` | 870 798 | 563 × 9566 | Valide — prototype mobile du thème *Culture Digitale SDIA* (ajoutée post-18/12) |
+| `14_menu_mobile.png` | 39 556 | 585 × 1266 | Valide — menu mobile du prototype de thème (ajoutée post-18/12) |
 
 ## Résultat
 
-**10 captures présentes et valides sur les 10 écrans disponibles; 10/12 au regard de la liste attendue.** Les deux captures absentes n’ont pas été remplacées par une page d’erreur ou une image factice. La capture 07 montre l’éditeur de navigation par blocs réellement disponible; l’écran `nav-menus.php` n’est pas compatible avec le thème actif.
+- **12 captures PNG authentiques et valides sur disque** (10 captures desktop 1100 × 700 px + 2 captures mobiles).
+- **2 captures absentes (`09_wpforms.png`, `10_wordfence.png`)** en raison de l’absence réelle des extensions correspondantes sur l’instance WordPress Windows. Elles ne sont pas remplacées par des images fictives.
+- *Remarque :* le portail web actif migré en Node.js / Express / EJS (`server.js`) applique en revanche un durcissement réel du formulaire `/contact` (honeypot, limitation de débit, validation stricte) et des en-têtes HTTP de sécurité, sans navigateur headless (`chromium`) disponible dans ce conteneur Linux pour produire de nouvelles captures d’écran.

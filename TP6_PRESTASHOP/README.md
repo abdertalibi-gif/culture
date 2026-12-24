@@ -123,7 +123,7 @@ TP6_PRESTASHOP/
 
    **Étape 4 : Configuration du compte administrateur**
    - Identifiant : `admin`
-   - Mot de passe : `[mot de passe sécurisé, ex. : AdminPass2026!]`
+   - Mot de passe : `[à définir localement — ne jamais stocker dans le dépôt]`
    - E-mail : `[admin@sdia-tech-store.local]`
    - Cliquer sur "Continuer"
 
@@ -905,7 +905,7 @@ Un tableau indiquant pour chaque exigence du TP :
 - 📌 Travailler progressivement, étape par étape
 - 📌 Demander confirmation avant toute opération destructive (suppression BDD, etc.)
 - 📌 Ne jamais écraser une installation existante sans sauvegarde
-- 📌 Ne pas exposer les mots de passe dans la documentation finale (utiliser des valeurs fictives comme `AdminPass2026!`)
+- 📌 Ne pas exposer les mots de passe dans la documentation finale (ne jamais écrire de valeur de mot de passe, même fictive, dans le dépôt)
 - 📌 Utiliser uniquement des données fictives clairement identifiées (produits, clients, prix)
 - 📌 Ne pas effectuer de transactions réelles (pas de cartes bancaires réelles)
 - 📌 Respecter la documentation officielle PrestaShop

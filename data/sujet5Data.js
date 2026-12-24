@@ -539,7 +539,7 @@ export function buildSujet5Pages(images) {
 </div>
 <div class="inline-cards">
   <a class="inline-card" href="/articles/debat-remunerer-donnees-personnelles"><strong>Lire le dossier de débat intégral →</strong><span>Arguments détaillés, tableau comparatif et guide d’animation</span></a>
-  <a class="inline-card" href="/rapport"><strong>Accéder au rapport PDF (86 p.) →</strong><span>Documentation académique complète TP5 &amp; TP6</span></a>
+  <a class="inline-card" href="/rapport"><strong>Accéder au rapport PDF (90 p.) →</strong><span>Documentation académique complète TP5 &amp; TP6</span></a>
 </div>
 `,
     },

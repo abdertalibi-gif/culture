@@ -240,22 +240,22 @@ const REPORT_DIR = path.join(__dirname, 'RAPPORT_FINAL_TP5_TP6');
 const REPORT_FILES = {
   'RAPPORT_FINAL_TP5_TP6.pdf': {
     mime: 'application/pdf',
-    label: 'Rapport complet PDF (86 pages A4, dossier Sujet 5 inclus)',
+    label: 'Rapport complet PDF (90 pages A4, Sujet 5 + guide de lancement TP5/TP6)',
     format: 'PDF',
   },
   'RAPPORT_FINAL_TP5_TP6.docx': {
     mime: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-    label: 'Document Word modifiable (Times New Roman 12 pt, 86 pages)',
+    label: 'Document Word modifiable (Times New Roman 12 pt, 90 pages)',
     format: 'DOCX',
   },
   'RAPPORT_FINAL_TP5_TP6.md': {
     mime: 'text/markdown; charset=utf-8',
-    label: 'Version Markdown intégrale (~28 600 mots)',
+    label: 'Version Markdown intégrale (~29 870 mots)',
     format: 'MD',
   },
   'TABLE_DES_MATIERES.md': {
     mime: 'text/markdown; charset=utf-8',
-    label: 'Table des matières synchronisée (86 pages)',
+    label: 'Table des matières synchronisée (90 pages)',
     format: 'MD',
   },
   'BIBLIOGRAPHIE.md': {
@@ -277,8 +277,8 @@ app.get('/rapport', (_req, res) => {
     href: `/rapport/download/${encodeURIComponent(filename)}`,
   }));
   res.render('rapport', {
-    pageTitle: `Rapport TP5 & TP6 (86 pages PDF) — ${siteMeta.title}`,
-    metaDescription: 'Téléchargement et lecture du rapport académique complet TP5 WordPress, TP6 PrestaShop et dossier Sujet 5 (86 pages A4).',
+    pageTitle: `Rapport TP5 & TP6 (90 pages PDF) — ${siteMeta.title}`,
+    metaDescription: 'Téléchargement et lecture du rapport académique complet TP5 WordPress, TP6 PrestaShop, dossier Sujet 5 et guide de lancement (90 pages A4).',
     activeSlug: null,
     deliverables,
   });

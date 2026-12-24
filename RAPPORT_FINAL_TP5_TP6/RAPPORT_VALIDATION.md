@@ -11,10 +11,10 @@
 
 | # | Fichier livré | Format / intégrité vérifiée | Statut |
 |---:|---|---|---|
-| 1 | `RAPPORT_FINAL_TP5_TP6.pdf` | `%PDF-` valide — **86 pages A4** (`drift: 0`), **3 314 001 octets** | `PASS` |
-| 2 | `RAPPORT_FINAL_TP5_TP6.docx` | ZIP/OpenXML valide (`bad_crc=None`, **2 454 paragraphes**, **47 tableaux**), **2 741 735 octets** | `PASS` |
-| 3 | `RAPPORT_FINAL_TP5_TP6.md` | Markdown UTF-8 intégral (**~28 720 mots**) | `PASS` |
-| 4 | `TABLE_DES_MATIERES.md` | Synchronisée avec les **86 pages** (`drift: 0`) | `PASS` |
+| 1 | `RAPPORT_FINAL_TP5_TP6.pdf` | `%PDF-` valide — **90 pages A4** (`drift: 0`), **3 337 478 octets** (guide lancement p. 71) | `PASS` |
+| 2 | `RAPPORT_FINAL_TP5_TP6.docx` | ZIP/OpenXML valide, **2 748 900 octets** (Times New Roman 12 pt, 1,5 interligne) | `PASS` |
+| 3 | `RAPPORT_FINAL_TP5_TP6.md` | Markdown UTF-8 intégral (**~29 870 mots**, **47 tableaux**) | `PASS` |
+| 4 | `TABLE_DES_MATIERES.md` | Synchronisée avec les **90 pages** (`drift: 0`) | `PASS` |
 | 5 | `BIBLIOGRAPHIE.md` | **36 références** vérifiées | `PASS` |
 | 6 | `RAPPORT_VALIDATION.md` | Présent rapport de contrôle qualité final | `PASS` |
 

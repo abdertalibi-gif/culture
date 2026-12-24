@@ -1,6 +1,6 @@
 # Table des matières — Rapport final TP5 WordPress & TP6 PrestaShop
 
-*Pagination synchronisée avec `RAPPORT_FINAL_TP5_TP6.pdf` (86 pages A4).*
+*Pagination synchronisée avec `RAPPORT_FINAL_TP5_TP6.pdf` (90 pages A4).*
 
 | Section / Chapitre | Page |
 |---|---:|
@@ -76,23 +76,28 @@
 | &nbsp;&nbsp;&nbsp;&nbsp;Étude 2 — L'économie de l'attention, le microtravail et l'utilisateur comme produit | 68 |
 | &nbsp;&nbsp;&nbsp;&nbsp;Étude 3 — Débat universitaire : faut-il rémunérer nos données personnelles ? | 69 |
 | &nbsp;&nbsp;&nbsp;&nbsp;État vérifié de l'environnement d'exécution (24 décembre 2026) | 69 |
-| **PARTIE V — ANALYSE CRITIQUE, ENJEUX SOCIO-ÉCONOMIQUES ET PERSPECTIVES** | 71 |
-| &nbsp;&nbsp;&nbsp;&nbsp;5.1 Synthèse des compétences techniques et méthodologiques acquises | 71 |
-| &nbsp;&nbsp;&nbsp;&nbsp;5.2 Analyse critique croisée des deux projets | 71 |
-| &nbsp;&nbsp;&nbsp;&nbsp;5.3 Lecture critique au prisme du Sujet 5 : économie numérique et économie de l'attention | 72 |
-| &nbsp;&nbsp;&nbsp;&nbsp;5.4 Perspectives d'amélioration technique des deux réalisations | 73 |
-| &nbsp;&nbsp;&nbsp;&nbsp;5.5 Intégration de l'intelligence artificielle dans les CMS modernes | 73 |
-| &nbsp;&nbsp;&nbsp;&nbsp;5.6 Automatisation et analyse des données e-commerce | 74 |
-| **CONCLUSION GÉNÉRALE** | 75 |
-| **ANNEXES** | 76 |
-| &nbsp;&nbsp;&nbsp;&nbsp;Annexe A — Inventaire exhaustif et audit binaire des captures d'écran | 76 |
-| &nbsp;&nbsp;&nbsp;&nbsp;Annexe B — Fiches de paramètres techniques vérifiés (sans secrets) | 80 |
-| &nbsp;&nbsp;&nbsp;&nbsp;Annexe C — Arborescences réelles des projets et de la migration Node.js | 80 |
-| &nbsp;&nbsp;&nbsp;&nbsp;Annexe D — Extraits de code représentatifs | 82 |
-| &nbsp;&nbsp;&nbsp;&nbsp;Annexe E — Procédures synthétiques de finalisation et de reprise | 83 |
-| **Références bibliographiques et webographiques** | 85 |
-| &nbsp;&nbsp;&nbsp;&nbsp;Ouvrages et articles académiques fondamentaux | 85 |
-| &nbsp;&nbsp;&nbsp;&nbsp;Rapports institutionnels, éthique et réglementation | 85 |
-| &nbsp;&nbsp;&nbsp;&nbsp;Référentiels de cybersécurité et confidentialité | 86 |
-| &nbsp;&nbsp;&nbsp;&nbsp;Documentations techniques officielles | 86 |
-| &nbsp;&nbsp;&nbsp;&nbsp;Sources primaires internes auditées (dépôt du projet) | 86 |
+| **GUIDE PRATIQUE — COMMENT LANCER LES DEUX TP (TP5 & TP6)** | 71 |
+| &nbsp;&nbsp;&nbsp;&nbsp;1. Lancer le portail web migré Culture Digitale SDIA (Node.js / Express) | 71 |
+| &nbsp;&nbsp;&nbsp;&nbsp;2. Lancer le TP5 — WordPress local (Culture Digitale SDIA) sous Windows (XAMPP) | 71 |
+| &nbsp;&nbsp;&nbsp;&nbsp;3. Lancer le TP6 — PrestaShop (SDIA Tech Store) sous Windows (XAMPP) | 72 |
+| &nbsp;&nbsp;&nbsp;&nbsp;4. Dépannage rapide | 73 |
+| **PARTIE V — ANALYSE CRITIQUE, ENJEUX SOCIO-ÉCONOMIQUES ET PERSPECTIVES** | 75 |
+| &nbsp;&nbsp;&nbsp;&nbsp;5.1 Synthèse des compétences techniques et méthodologiques acquises | 75 |
+| &nbsp;&nbsp;&nbsp;&nbsp;5.2 Analyse critique croisée des deux projets | 75 |
+| &nbsp;&nbsp;&nbsp;&nbsp;5.3 Lecture critique au prisme du Sujet 5 : économie numérique et économie de l'attention | 76 |
+| &nbsp;&nbsp;&nbsp;&nbsp;5.4 Perspectives d'amélioration technique des deux réalisations | 77 |
+| &nbsp;&nbsp;&nbsp;&nbsp;5.5 Intégration de l'intelligence artificielle dans les CMS modernes | 77 |
+| &nbsp;&nbsp;&nbsp;&nbsp;5.6 Automatisation et analyse des données e-commerce | 78 |
+| **CONCLUSION GÉNÉRALE** | 79 |
+| **ANNEXES** | 80 |
+| &nbsp;&nbsp;&nbsp;&nbsp;Annexe A — Inventaire exhaustif et audit binaire des captures d'écran | 80 |
+| &nbsp;&nbsp;&nbsp;&nbsp;Annexe B — Fiches de paramètres techniques vérifiés (sans secrets) | 84 |
+| &nbsp;&nbsp;&nbsp;&nbsp;Annexe C — Arborescences réelles des projets et de la migration Node.js | 84 |
+| &nbsp;&nbsp;&nbsp;&nbsp;Annexe D — Extraits de code représentatifs | 86 |
+| &nbsp;&nbsp;&nbsp;&nbsp;Annexe E — Procédures synthétiques de finalisation et de reprise | 87 |
+| **Références bibliographiques et webographiques** | 89 |
+| &nbsp;&nbsp;&nbsp;&nbsp;Ouvrages et articles académiques fondamentaux | 89 |
+| &nbsp;&nbsp;&nbsp;&nbsp;Rapports institutionnels, éthique et réglementation | 89 |
+| &nbsp;&nbsp;&nbsp;&nbsp;Référentiels de cybersécurité et confidentialité | 90 |
+| &nbsp;&nbsp;&nbsp;&nbsp;Documentations techniques officielles | 90 |
+| &nbsp;&nbsp;&nbsp;&nbsp;Sources primaires internes auditées (dépôt du projet) | 90 |

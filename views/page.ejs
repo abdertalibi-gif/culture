@@ -25,34 +25,44 @@
         <% } %>
 
         <% if (page.hasContactForm) { %>
-            <% if (contactStatus) { %>
-                <p class="form-status form-status--<%= contactStatus.type %>" role="status"><%= contactStatus.text %></p>
-            <% } %>
-            <form method="post" action="/contact" class="wpforms-container">
-                <div class="hp-field" aria-hidden="true">
-                    <label for="contact-website">Ne pas remplir ce champ</label>
-                    <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
-                </div>
-                <div>
-                    <label for="contact-name">Nom complet</label>
-                    <input id="contact-name" name="name" type="text" required minlength="2" maxlength="100" value="<%= formValues.name %>">
-                </div>
-                <div>
-                    <label for="contact-email">Adresse e-mail</label>
-                    <input id="contact-email" name="email" type="email" required maxlength="150" value="<%= formValues.email %>">
-                </div>
-                <div>
-                    <label for="contact-subject">Objet</label>
-                    <input id="contact-subject" name="subject" type="text" maxlength="150" value="<%= formValues.subject %>">
-                </div>
-                <div>
-                    <label for="contact-message">Message</label>
-                    <textarea id="contact-message" name="message" required minlength="10" maxlength="2000"><%= formValues.message %></textarea>
-                </div>
-                <div>
-                    <input type="submit" value="Envoyer le message">
-                </div>
-            </form>
+            <section class="contact-card" aria-labelledby="contact-form-title">
+                <h2 id="contact-form-title" class="contact-card__title">Envoyer un message</h2>
+                <p class="contact-card__hint">Les champs marqués d’un <span aria-hidden="true">*</span><span class="screen-reader-text">astérisque</span> sont obligatoires.</p>
+                <% if (contactStatus) { %>
+                    <p class="form-status form-status--<%= contactStatus.type %>" role="<%= contactStatus.type === 'error' ? 'alert' : 'status' %>" aria-live="polite"><%= contactStatus.text %></p>
+                <% } %>
+                <form method="post" action="/contact" class="wpforms-container contact-form">
+                    <div class="hp-field" aria-hidden="true">
+                        <label for="contact-website">Ne pas remplir ce champ</label>
+                        <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                    </div>
+                    <div class="contact-form__row">
+                        <div class="contact-form__field">
+                            <label for="contact-name">Nom complet <span class="req-mark" aria-hidden="true">*</span></label>
+                            <input id="contact-name" name="name" type="text" required minlength="2" maxlength="100" autocomplete="name" aria-describedby="hint-name" value="<%= formValues.name %>">
+                            <small id="hint-name" class="field-hint">Entre 2 et 100 caractères.</small>
+                        </div>
+                        <div class="contact-form__field">
+                            <label for="contact-email">Adresse e-mail <span class="req-mark" aria-hidden="true">*</span></label>
+                            <input id="contact-email" name="email" type="email" required maxlength="150" autocomplete="email" aria-describedby="hint-email" value="<%= formValues.email %>">
+                            <small id="hint-email" class="field-hint">Format attendu : nom@domaine.ext</small>
+                        </div>
+                    </div>
+                    <div class="contact-form__field">
+                        <label for="contact-subject">Objet du message <span class="req-mark" aria-hidden="true">*</span></label>
+                        <input id="contact-subject" name="subject" type="text" required minlength="3" maxlength="150" aria-describedby="hint-subject" value="<%= formValues.subject %>">
+                        <small id="hint-subject" class="field-hint">Précisez brièvement le motif de votre demande (3 à 150 caractères).</small>
+                    </div>
+                    <div class="contact-form__field">
+                        <label for="contact-message">Message <span class="req-mark" aria-hidden="true">*</span></label>
+                        <textarea id="contact-message" name="message" required minlength="10" maxlength="2000" aria-describedby="hint-message"><%= formValues.message %></textarea>
+                        <small id="hint-message" class="field-hint">Minimum 10 caractères, maximum 2 000 caractères.</small>
+                    </div>
+                    <div class="contact-form__actions">
+                        <input type="submit" class="wpforms-submit" value="Envoyer le message">
+                    </div>
+                </form>
+            </section>
         <% } %>
     </div>
     <aside class="content-aside">

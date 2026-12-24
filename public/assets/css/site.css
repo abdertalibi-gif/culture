@@ -1900,3 +1900,90 @@ h4 {
         transform: rotate(90deg);
     }
 }
+
+/* Modern academic Contact form card & accessibility */
+.contact-card {
+    margin-top: 26px;
+    padding: 26px 28px;
+    background: #ffffff;
+    border: 1px solid #d5e0ec;
+    border-top: 4px solid var(--electric);
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(19, 36, 59, 0.06);
+}
+
+.contact-card__title {
+    margin: 0 0 6px !important;
+    font-size: 22px !important;
+    color: var(--night);
+}
+
+.contact-card__hint {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    color: var(--muted);
+}
+
+.contact-form {
+    display: grid;
+    gap: 16px;
+}
+
+.contact-form__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.contact-form__field {
+    display: flex;
+    flex-direction: column;
+}
+
+.req-mark {
+    color: #b42318;
+    font-weight: 800;
+}
+
+.field-hint {
+    margin-top: 5px;
+    font-size: 12px;
+    color: #526071;
+}
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible,
+.contact-form input[type="submit"]:focus-visible {
+    outline: 3px solid rgba(40, 108, 240, 0.35);
+    outline-offset: 2px;
+    border-color: var(--electric);
+}
+
+.contact-form__actions {
+    display: flex;
+    justify-content: flex-start;
+    padding-top: 4px;
+}
+
+.contact-form input[type="submit"] {
+    width: auto;
+    min-width: 210px;
+    transition: background .18s ease, transform .15s ease;
+}
+
+.contact-form input[type="submit"]:hover {
+    background: var(--night) !important;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 680px) {
+    .contact-card {
+        padding: 20px 18px;
+    }
+    .contact-form__row {
+        grid-template-columns: 1fr;
+    }
+    .contact-form input[type="submit"] {
+        width: 100%;
+    }
+}

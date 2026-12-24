@@ -190,6 +190,7 @@ app.post('/contact', (req, res) => {
     name.length > 100 ||
     email.length > 150 ||
     !EMAIL_REGEX.test(email) ||
+    subject.length < 3 ||
     subject.length > 150 ||
     message.length < 10 ||
     message.length > 2000;
@@ -203,7 +204,7 @@ app.post('/contact', (req, res) => {
       galleryItems: [],
       contactStatus: {
         type: 'error',
-        text: 'Veuillez renseigner un nom (2–100 caractères), une adresse e-mail valide et un message (10–2 000 caractères).',
+        text: 'Veuillez renseigner les quatre champs obligatoires : nom complet (2–100 caractères), adresse e-mail valide, objet (3–150 caractères) et message (10–2 000 caractères).',
       },
       formValues: { name, email, subject, message },
     });
@@ -229,7 +230,7 @@ app.post('/contact', (req, res) => {
     galleryItems: [],
     contactStatus: {
       type: 'success',
-      text: 'Merci, votre message a bien été enregistré pour cette session de démonstration.',
+      text: 'Votre message a bien été enregistré localement pour cette session de démonstration (aucun e-mail SMTP n’est envoyé depuis cet environnement).',
     },
     formValues: { name: '', email: '', subject: '', message: '' },
   });

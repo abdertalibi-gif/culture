@@ -191,10 +191,15 @@ const basePages = [
   {
     slug: 'contact',
     title: 'Contact',
-    excerpt: 'Contacter l’équipe Culture Digitale SDIA pour une question ou une proposition de collaboration.',
-    metaDescription: 'Contacter Culture Digitale SDIA à la Faculté des Sciences, Université Moulay Ismaïl, Meknès.',
+    excerpt: 'Contacter l’équipe Culture Digitale SDIA pour une question académique ou une proposition de collaboration.',
+    metaDescription: 'Contacter Culture Digitale SDIA — Université Moulay Ismaïl, Faculté des Sciences, Meknès, Master SDIA.',
     hasContactForm: true,
-    contentHtml: `<p>Une question sur les contenus, une proposition de ressource ou une idée de collaboration ? Utilisez le formulaire ci-dessous. Les coordonnées institutionnelles détaillées ne sont pas publiées ici tant qu’elles n’ont pas été confirmées.</p><p><strong>Localisation :</strong> Faculté des Sciences, Université Moulay Ismaïl, Meknès, Maroc.</p>`,
+    contentHtml: `<div class="academic-box academic-box--meta">
+  <p><strong>Établissement :</strong> Université Moulay Ismaïl — Faculté des Sciences, Meknès, Maroc.</p>
+  <p><strong>Formation :</strong> Master Sciences des Données et Intelligence Artificielle (SDIA-S7).</p>
+  <p><strong>Remarque :</strong> aucune adresse e-mail institutionnelle non confirmée n’est publiée ici. Les messages envoyés depuis ce portail de démonstration sont enregistrés en mémoire serveur pour la session courante (aucun envoi SMTP externe).</p>
+</div>
+<p>Une question sur les contenus du module <em>Culture digitale</em>, une suggestion de ressource ou une demande d’échange ? Complétez les quatre champs obligatoires ci-dessous.</p>`,
   },
   {
     slug: 'confidentialite',

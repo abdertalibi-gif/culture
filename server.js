@@ -239,10 +239,20 @@ app.post('/contact', (req, res) => {
 // Strict allowlist for academic report deliverables (prevents path traversal)
 const REPORT_DIR = path.join(__dirname, 'RAPPORT_FINAL_TP5_TP6');
 const REPORT_FILES = {
+  'RAPPORT_40_PAGES_TP5_TP6.pdf': {
+    mime: 'application/pdf',
+    label: 'Rapport synthétique PDF (40 pages A4, TP5, TP6, Sujet 5, captures & guide)',
+    format: 'PDF · 40 PAGES',
+  },
+  'PRESENTATION_3D_TP5_TP6.pptx': {
+    mime: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+    label: 'Présentation animée 3D (18 diapositives 16:9, transitions 3D, graphiques & notes)',
+    format: 'PPTX · 3D',
+  },
   'RAPPORT_FINAL_TP5_TP6.pdf': {
     mime: 'application/pdf',
     label: 'Rapport complet PDF (90 pages A4, Sujet 5 + guide de lancement TP5/TP6)',
-    format: 'PDF',
+    format: 'PDF · 90 PAGES',
   },
   'RAPPORT_FINAL_TP5_TP6.docx': {
     mime: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -278,11 +288,19 @@ app.get('/rapport', (_req, res) => {
     href: `/rapport/download/${encodeURIComponent(filename)}`,
   }));
   res.render('rapport', {
-    pageTitle: `Rapport TP5 & TP6 (90 pages PDF) — ${siteMeta.title}`,
-    metaDescription: 'Téléchargement et lecture du rapport académique complet TP5 WordPress, TP6 PrestaShop, dossier Sujet 5 et guide de lancement (90 pages A4).',
+    pageTitle: `Rapports PDF (40 p. & 90 p.) & PPTX 3D — ${siteMeta.title}`,
+    metaDescription: 'Téléchargement et lecture du rapport synthétique 40 pages PDF, de la présentation animée 3D PowerPoint (.pptx) et du rapport intégral 90 pages.',
     activeSlug: null,
     deliverables,
   });
+});
+
+app.get('/rapport/pdf-40', (req, res) => {
+  const pdfPath = path.join(REPORT_DIR, 'RAPPORT_40_PAGES_TP5_TP6.pdf');
+  const disposition = req.query.download === '1' ? 'attachment' : 'inline';
+  res.setHeader('Content-Type', 'application/pdf');
+  res.setHeader('Content-Disposition', `${disposition}; filename="RAPPORT_40_PAGES_TP5_TP6.pdf"`);
+  return res.sendFile(pdfPath);
 });
 
 app.get('/rapport/pdf', (req, res) => {
